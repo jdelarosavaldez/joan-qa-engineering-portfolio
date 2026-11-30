@@ -144,6 +144,24 @@
             </div>
           </details>
         </div>
+        <article class="testyard-feed" aria-labelledby="testyard-title">
+          <div class="qa-run-header">
+            <h3 id="testyard-title" data-en="TestYard UI + API checks" data-es="Pruebas UI + API de TestYard">TestYard UI + API checks</h3>
+            <span class="qa-status" id="testyard-status" role="status" aria-live="polite" data-qa-status="pending">Pending</span>
+          </div>
+          <p class="qa-run-summary-meta" id="testyard-meta" data-en="Waiting for a published TestYard CI result." data-es="Esperando un resultado publicado de CI de TestYard.">Waiting for a published TestYard CI result.</p>
+          <p class="testyard-note" data-en="TestYard runs locally in GitHub Actions. Open the run to review its Playwright report and evidence."
+             data-es="TestYard se ejecuta localmente en GitHub Actions. Abre la ejecución para revisar el reporte Playwright y su evidencia.">TestYard runs locally in GitHub Actions. Open the run to review its Playwright report and evidence.</p>
+          <div class="pipeline-links testyard-links">
+            <a id="testyard-run-link" href="https://github.com/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml" target="_blank" rel="noreferrer" data-en="Open latest Actions run ↗" data-es="Abrir última ejecución de Actions ↗">Open latest Actions run ↗</a>
+            <a href="https://github.com/jdelarosavaldez/qa-practice-testyard" target="_blank" rel="noreferrer" data-en="Practice repository ↗" data-es="Repositorio de práctica ↗">Practice repository ↗</a>
+          </div>
+          <details class="testyard-history" id="testyard-history">
+            <summary data-en="Recent TestYard runs" data-es="Ejecuciones recientes de TestYard">Recent TestYard runs</summary>
+            <ol id="testyard-history-list" class="testyard-history-list"></ol>
+            <p id="testyard-history-empty" data-en="No completed runs are available yet." data-es="Aún no hay ejecuciones completadas.">No completed runs are available yet.</p>
+          </details>
+        </article>
       </section>
 
       <section class="project-pipeline" id="projects" aria-labelledby="projects-title">
@@ -175,9 +193,9 @@
           <article class="pipeline-item">
             <div class="pipeline-copy">
               <h3 data-en="Local UI + API practice project" data-es="Proyecto de práctica de UI + API">Local UI + API practice project</h3>
-              <p data-en="A separate project is being prepared with a local TestYard app and Playwright + TypeScript POM checks. Gherkin documents the scenarios; no test results are published yet."
-                 data-es="Se prepara un proyecto separado con TestYard en local y pruebas Playwright + TypeScript con POM. Gherkin documenta los escenarios; aún no hay resultados publicados.">
-                A separate project is being prepared with a local TestYard app and Playwright + TypeScript POM checks. Gherkin documents the scenarios; no test results are published yet.
+              <p data-en="A separate TestYard project runs locally in CI with Playwright + TypeScript POM checks. Gherkin documents scenarios, and the QA Lab publishes completed run status and evidence links."
+                 data-es="Un proyecto separado de TestYard se ejecuta localmente en CI con pruebas Playwright + TypeScript y POM. Gherkin documenta escenarios y el QA Lab publica el estado y enlaces a la evidencia.">
+                A separate TestYard project runs locally in CI with Playwright + TypeScript POM checks. Gherkin documents scenarios, and the QA Lab publishes completed run status and evidence links.
               </p>
             </div>
             <span class="project-status is-active" data-en="In progress" data-es="En progreso">In progress</span>

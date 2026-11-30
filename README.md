@@ -47,7 +47,9 @@ GitHub Actions runs type checks and browser tests for pull requests to `main` an
 
 The homepage includes a bilingual QA Lab with the latest real Playwright run, pass/fail/skip/flaky counts, a recent-run outcome chart, and links to the test plan and CI source files. The result feed is generated during the GitHub Pages deployment from the completed Actions run; it exposes only an allowlisted summary, short commit, and public run links. The site shows Pending when no completed result is published. Workflow history is fetched during deployment and packaged as a static feed, so visitors' browsers do not call the GitHub API. Starting a run opens GitHub Actions and requires an authenticated account with repository write access; credentials are never placed in browser code.
 
-The homepage also links to the active QA Lab files and labels the UI/API case study and Python/Pytest project as Planned until their repositories exist.
+The TestYard practice repository is separate from the portfolio. Its completed `develop` runs are read during Pages deployment and published as a sanitized status/history feed; an hourly refresh keeps the static dashboard current without visitor-side GitHub API calls. Open a linked Actions run to inspect its Playwright report and evidence. The live status can therefore lag a TestYard run by up to about one hour.
+
+The homepage links to the active QA Lab files, the TestYard repository, and the Python/Pytest project roadmap.
 
 ## Portfolio map
 

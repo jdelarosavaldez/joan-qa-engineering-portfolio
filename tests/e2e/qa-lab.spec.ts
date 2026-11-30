@@ -186,6 +186,47 @@ test("[PF-QA-008] should render markup-like titles as text without mobile overfl
   expect(documentWidth).toBeLessThanOrEqual(viewportWidth + 1);
 });
 
+test("[PF-TY-001] should publish the latest completed TestYard run and link to its Actions evidence @smoke", async ({ portfolio, page, qaLab }) => {
+  const testyardRun = {
+    runNumber: 5, status: "success", completedAt: "2026-11-30T18:29:22.000Z", commit: "b65fcd3",
+    actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609155",
+  };
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: testyardRun, history: [testyardRun] } });
+  await qaLab.reload();
+  void portfolio;
+  await expect(page.locator("#testyard-status")).toHaveText("Passed");
+  await expect(page.locator("#testyard-meta")).toContainText("#5");
+  await expect(page.locator("#testyard-meta")).toContainText("b65fcd3");
+  await expect(page.locator("#testyard-run-link")).toHaveAttribute("href", testyardRun.actionsUrl);
+  await page.locator("#testyard-history").locator("summary").click();
+  await expect(page.locator("#testyard-history-list a")).toHaveAttribute("href", testyardRun.actionsUrl);
+});
+
+test("[PF-TY-002] should show failed TestYard runs and reject unsafe history links @regression", async ({ portfolio, page, qaLab }) => {
+  const failed = {
+    runNumber: 5, status: "failure", completedAt: "2026-11-30T19:00:00.000Z",
+    actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/555",
+  };
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: failed, history: [failed, {
+    runNumber: 6, status: "failure", actionsUrl: "https://example.com/not-github",
+  }] } });
+  await qaLab.reload();
+  void portfolio;
+  await expect(page.locator("#testyard-status")).toHaveText("Failed");
+  await page.locator("#testyard-history").locator("summary").click();
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
+});
+
+test("[PF-TY-003] should keep TestYard pending when no completed run has been published @regression", async ({ portfolio, page, qaLab }) => {
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: null, history: [] } });
+  await qaLab.reload();
+  void portfolio;
+  await expect(page.locator("#testyard-status")).toHaveText("Pending");
+  await expect(page.locator("#testyard-meta")).toHaveText("Waiting for a published TestYard CI result.");
+  await page.locator("#testyard-history").locator("summary").click();
+  await expect(page.locator("#testyard-history-empty")).toBeVisible();
+});
+
 test("[PF-QA-009] should show no sample rows when published case details are unavailable @regression", async ({ portfolio, page, qaLab }) => {
   await publishFeed(page, { ...successfulFeed, latestRun: { ...successfulFeed.latestRun, cases: [] } });
   await qaLab.reload();
