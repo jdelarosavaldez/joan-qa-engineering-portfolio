@@ -229,6 +229,21 @@ const qaHistoryList = document.querySelector("#qa-history-list");
 const qaHistoryEmpty = document.querySelector("#qa-history-empty");
 const qaEmpty = document.querySelector("#qa-empty");
 const qaCaseList = document.querySelector("#qa-case-list");
+const testyardMetrics = document.querySelector("#testyard-metrics");
+const testyardRunDetails = document.querySelector("#testyard-run-details");
+const testyardRunLink = document.querySelector("#testyard-run-link");
+const testyardCaseList = document.querySelector("#testyard-case-list");
+const testyardCaseEmpty = document.querySelector("#testyard-case-empty");
+const testyardCaseCount = document.querySelector("#testyard-case-count");
+const testyardCasesTruncated = document.querySelector("#testyard-cases-truncated");
+const testyardMetricValues = {
+  passed: document.querySelector("#testyard-passed"),
+  failed: document.querySelector("#testyard-failed"),
+  skipped: document.querySelector("#testyard-skipped"),
+  flaky: document.querySelector("#testyard-flaky"),
+  total: document.querySelector("#testyard-total"),
+  duration: document.querySelector("#testyard-duration"),
+};
 const qaCaseEmpty = document.querySelector("#qa-case-empty");
 const qaCaseCount = document.querySelector("#qa-case-count");
 let qaCasesAnimated = false;
@@ -248,6 +263,10 @@ function updateQaCaseListFocusability() {
   qaCaseList.tabIndex = canScroll ? 0 : -1;
 }
 
+function updateTestyardCaseListFocusability() {
+  testyardCaseList.tabIndex = testyardCaseList.scrollHeight > testyardCaseList.clientHeight + 1 ? 0 : -1;
+}
+
 let qaCaseListMeasureFrame = null;
 function scheduleQaCaseListFocusability() {
   if (qaCaseListMeasureFrame !== null) window.cancelAnimationFrame(qaCaseListMeasureFrame);
@@ -261,10 +280,17 @@ const qaCaseListResizeObserver = "ResizeObserver" in window
   ? new ResizeObserver(scheduleQaCaseListFocusability)
   : null;
 qaCaseListResizeObserver?.observe(qaCaseList);
+const testyardCaseListResizeObserver = "ResizeObserver" in window
+  ? new ResizeObserver(updateTestyardCaseListFocusability)
+  : null;
+testyardCaseListResizeObserver?.observe(testyardCaseList);
 window.addEventListener("resize", scheduleQaCaseListFocusability);
+window.addEventListener("resize", updateTestyardCaseListFocusability);
 if (document.fonts) {
   document.fonts.ready.then(scheduleQaCaseListFocusability);
   document.fonts.addEventListener("loadingdone", scheduleQaCaseListFocusability);
+  document.fonts.ready.then(updateTestyardCaseListFocusability);
+  document.fonts.addEventListener("loadingdone", updateTestyardCaseListFocusability);
 }
 
 qaRunDetails?.addEventListener("toggle", () => {
@@ -361,31 +387,81 @@ function safeTestyardActionsUrl(value) {
 function renderTestyard(feed, language) {
   const status = document.querySelector("#testyard-status");
   const meta = document.querySelector("#testyard-meta");
-  const runLink = document.querySelector("#testyard-run-link");
   const historyList = document.querySelector("#testyard-history-list");
   const historyEmpty = document.querySelector("#testyard-history-empty");
   const latest = feed?.latestRun;
   const messages = language === "es"
-    ? { pending: "Pendiente", success: "Aprobado", failure: "Fallido", waiting: "Esperando un resultado publicado de CI de TestYard.", date: "Ejecución", run: "Ejecución", historyEmpty: "Aún no hay ejecuciones completadas." }
-    : { pending: "Pending", success: "Passed", failure: "Failed", waiting: "Waiting for a published TestYard CI result.", date: "Run", run: "Run", historyEmpty: "No completed runs are available yet." };
+    ? { pending: "Pendiente", success: "Aprobado", failure: "Fallido", waiting: "Esperando un resultado publicado de CI de TestYard.", run: "Ejecución", historyEmpty: "Aún no hay ejecuciones anteriores.", caseEmpty: "Aún no se publican resultados detallados para esta ejecución.", caseUnavailable: "Los detalles aparecerán cuando termine una ejecución de TestYard.", casesOne: "caso de prueba", casesMany: "casos de prueba", casesTruncated: (count) => `Se muestran ${count} casos; se omitieron más.`, caseStatus: { passed: "Aprobado", failed: "Fallido", skipped: "Omitido", flaky: "Inestable" } }
+    : { pending: "Pending", success: "Passed", failure: "Failed", waiting: "Waiting for a published TestYard CI result.", run: "Run", historyEmpty: "No earlier runs are available yet.", caseEmpty: "Detailed case results have not been published for this run yet.", caseUnavailable: "Case details will appear after a TestYard run completes.", casesOne: "test case", casesMany: "test cases", casesTruncated: (count) => `Showing ${count} cases; more were omitted.`, caseStatus: { passed: "Passed", failed: "Failed", skipped: "Skipped", flaky: "Flaky" } };
 
   historyList.replaceChildren();
   historyEmpty.hidden = true;
+  testyardRunDetails.hidden = true;
+  testyardRunDetails.open = false;
+  testyardRunLink.hidden = true;
+  testyardRunLink.removeAttribute("href");
+  testyardCaseList.replaceChildren();
+  testyardCasesTruncated.hidden = true;
+  testyardMetrics.hidden = true;
+  for (const metric of Object.values(testyardMetricValues)) metric.textContent = "—";
   status.textContent = messages.pending;
   status.dataset.qaStatus = "pending";
   meta.textContent = messages.waiting;
   if (latest && ["success", "failure"].includes(latest.status) && safeTestyardActionsUrl(latest.actionsUrl)) {
+    testyardRunDetails.hidden = false;
+    testyardRunLink.hidden = false;
+    testyardRunLink.href = safeTestyardActionsUrl(latest.actionsUrl);
     status.textContent = messages[latest.status];
     status.dataset.qaStatus = latest.status;
     const date = formatQaDate(latest.completedAt, language);
     const runNumber = Number.isInteger(latest.runNumber) && latest.runNumber > 0 ? `#${latest.runNumber}` : null;
     meta.textContent = [runNumber, date, latest.commit].filter(Boolean).join(" · ") || messages.waiting;
-    runLink.href = safeTestyardActionsUrl(latest.actionsUrl);
-  } else {
-    runLink.href = "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml";
   }
 
-  const history = Array.isArray(feed?.history) ? feed.history : [];
+  const countsValid = ["passed", "failed", "skipped", "flaky", "total"].every((key) => Number.isInteger(latest?.[key]) && latest[key] >= 0);
+  testyardMetrics.hidden = !countsValid;
+  if (countsValid) {
+    for (const key of ["passed", "failed", "skipped", "flaky", "total"]) testyardMetricValues[key].textContent = String(latest[key]);
+    testyardMetricValues.duration.textContent = Number.isFinite(latest.durationMs) && latest.durationMs >= 0
+      ? formatQaDuration(latest.durationMs, language)
+      : "—";
+  }
+
+  const normalizedCases = normalizeQaCases(latest?.cases);
+  const cases = normalizedCases.cases.filter((testCase) =>
+    testCase.caseId === null || /^TC-(?:UI|API)-\d{3}$/.test(testCase.caseId)
+  );
+  const truncated = latest?.casesTruncated === true || normalizedCases.truncated;
+  testyardCaseCount.textContent = truncated
+    ? messages.casesTruncated(cases.length)
+    : `${cases.length} ${cases.length === 1 ? messages.casesOne : messages.casesMany}`;
+  testyardCaseEmpty.hidden = cases.length > 0;
+  testyardCaseEmpty.textContent = latest ? messages.caseEmpty : messages.caseUnavailable;
+  testyardCasesTruncated.hidden = !truncated;
+  if (truncated) testyardCasesTruncated.textContent = messages.casesTruncated(cases.length);
+  for (const [index, testCase] of cases.entries()) {
+    const row = document.createElement("li");
+    row.style.setProperty("--case-index", String(index));
+    const caseId = document.createElement("code");
+    caseId.className = "qa-case-id";
+    caseId.textContent = testCase.caseId || "—";
+    const title = document.createElement("span");
+    title.className = "qa-case-title";
+    title.textContent = testCase.title;
+    const caseStatus = document.createElement("span");
+    caseStatus.className = "qa-case-status";
+    caseStatus.dataset.status = testCase.status;
+    caseStatus.textContent = messages.caseStatus[testCase.status];
+    const duration = document.createElement("span");
+    duration.className = "qa-case-duration";
+    duration.textContent = formatQaCaseDuration(testCase.durationMs, language);
+    row.append(caseId, title, caseStatus, duration);
+    testyardCaseList.append(row);
+    testyardCaseListResizeObserver?.observe(row);
+  }
+  updateTestyardCaseListFocusability();
+
+  const history = Array.isArray(feed?.history) ? [...feed.history] : [];
   const validRuns = history.filter((run) =>
     run && Number.isInteger(run.runNumber) && run.runNumber > 0 &&
     ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl) &&

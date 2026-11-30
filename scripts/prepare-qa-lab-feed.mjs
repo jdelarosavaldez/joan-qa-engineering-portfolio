@@ -4,6 +4,8 @@ const repository = process.env.GITHUB_REPOSITORY;
 const token = process.env.GITHUB_TOKEN;
 const currentRunId = String(process.env.QA_WORKFLOW_RUN_ID || "");
 const summaryPath = "qa-artifacts/qa-summary/qa-summary.json";
+const testyardSummaryUrl = "https://raw.githubusercontent.com/jdelarosavaldez/qa-practice-testyard/qa-evidence/data/latest-testyard.json";
+const safeCount = (value) => Number.isInteger(value) && value >= 0 ? value : null;
 if (!repository || !token) throw new Error("Missing required workflow context.");
 
 let summary = null;
@@ -57,6 +59,13 @@ if (!currentRunId) {
 
 let testyard = { latestRun: null, history: [] };
 try {
+  let latestTestyardSummary = null;
+  try {
+    const summaryResponse = await fetch(testyardSummaryUrl, { cache: "no-store" });
+    if (summaryResponse.ok) latestTestyardSummary = await summaryResponse.json();
+  } catch {
+    // A missing optional summary must not prevent status and history from publishing.
+  }
   const response = await fetch("https://api.github.com/repos/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml/runs?branch=develop&status=completed&per_page=20", {
     headers: {
       Accept: "application/vnd.github+json",
@@ -68,21 +77,44 @@ try {
   testyard.history = (result.workflow_runs || [])
     .filter((run) => run.head_branch === "develop" && ["push", "workflow_dispatch"].includes(run.event) && ["success", "failure"].includes(run.conclusion))
     .slice(0, 10)
-    .map((run) => ({
-      runId: String(run.id),
-      runNumber: Number(run.run_number),
-      status: run.conclusion,
-      completedAt: run.updated_at,
-      commit: String(run.head_sha || "").slice(0, 7) || null,
-      actionsUrl: run.html_url,
-    }));
+    .map((run) => {
+      const runId = String(run.id);
+      const summary = String(latestTestyardSummary?.runId) === runId ? latestTestyardSummary : null;
+      const cases = Array.isArray(summary?.cases) ? summary.cases.filter((item) =>
+        item &&
+        (item.caseId === null || (typeof item.caseId === "string" && /^TC-(?:UI|API)-\d{3}$/.test(item.caseId))) &&
+        typeof item.title === "string" &&
+        ["passed", "failed", "skipped", "flaky"].includes(item.status) &&
+        Number.isFinite(item.durationMs) && item.durationMs >= 0
+      ).map((item) => ({
+        caseId: item.caseId,
+        title: item.title.replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 180),
+        status: item.status,
+        durationMs: Math.round(item.durationMs),
+      })).filter((item) => item.title.length > 0).slice(0, 100) : [];
+      return {
+        runId,
+        runNumber: Number(run.run_number),
+        status: run.conclusion,
+        completedAt: run.updated_at,
+        commit: String(run.head_sha || "").slice(0, 7) || null,
+        actionsUrl: run.html_url,
+        passed: safeCount(summary?.passed),
+        failed: safeCount(summary?.failed),
+        skipped: safeCount(summary?.skipped),
+        flaky: safeCount(summary?.flaky),
+        total: safeCount(summary?.total),
+        durationMs: Number.isFinite(summary?.durationMs) && summary.durationMs >= 0 ? Math.round(summary.durationMs) : null,
+        cases,
+        casesTruncated: summary?.casesTruncated === true || (Array.isArray(summary?.cases) && summary.cases.length > 100),
+      };
+    });
   testyard.latestRun = testyard.history[0] || null;
 } catch {
   // TestYard is an optional feed; never prevent the portfolio deployment.
 }
 
 const conclusion = process.env.QA_WORKFLOW_CONCLUSION;
-const safeCount = (value) => Number.isInteger(value) && value >= 0 ? value : null;
 const normalizeCaseTitle = (value) => value
   .replace(/[\u0000-\u001F\u007F]/g, " ")
   .replace(/\s+/g, " ")

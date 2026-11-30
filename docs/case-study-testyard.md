@@ -2,24 +2,24 @@
 
 ## Status
 
-**In progress — setup only.** The local TestYard runtime and automated checks have not yet been validated. The portfolio must not show invented test results or counts.
+**Initial CI checks verified; dashboard case details in progress.** The latest completed TestYard run (#5) passed all 8 UI/API checks in GitHub Actions using Docker Compose. The portfolio currently publishes run status/history; a follow-up is adding real counts and case rows from a sanitized summary. No results are simulated.
 
 ## Project
 
-[Open the separate practice repository](https://github.com/jdelarosavaldez/qa-practice-testyard). It will include a local copy of the TestYard practice application and the automation suite, so core checks do not rely on a public demo being available.
+[Open the separate practice repository](https://github.com/jdelarosavaldez/qa-practice-testyard). It contains a local copy of the TestYard practice application and the automation suite, so core checks do not rely on a public demo being available.
 
 ## Approach
 
-- **Target:** TestYard, pending a local preflight of startup, health, restart, sandbox isolation, and accessible UI locators.
+- **Target:** the local TestYard copy; the CI run starts it with Compose and checks UI behavior and API sandbox isolation.
 - **Automation:** Playwright + TypeScript with Page Object Model (POM).
 - **Scenario notes:** Gherkin `.feature` files document the scenarios only. They are not run with Cucumber and do not claim a BDD implementation.
-- **CI:** Docker Compose will start the local app and execute the checks in GitHub Actions.
-- **Dashboard:** after real runs exist, publish a sanitized summary and direct run links in the portfolio QA Lab.
+- **CI:** Docker Compose starts the local app and runs the suite in GitHub Actions.
+- **Dashboard:** the QA Lab already shows real status and run history. Sanitized counts and case results are being added; each displayed run links to its Actions evidence.
 
 ## Draft scenarios
 
-The initial scenario notes cover adding a product to a cart and checking API sandbox isolation. They remain drafts until the local app confirms the exact flows, labels, API contract, and reset behavior.
+The Gherkin files document the verified scenarios, including the shopping cart, shipping boundaries, and API sandbox isolation. They are not executed by Cucumber; Playwright + TypeScript POM is the test runner.
 
 ## Evidence
 
-No checks have run yet. The first published status, metrics, screenshots, and report links must come from actual CI execution. Known constraints, including the API sandbox's in-memory lifetime, will be documented with the results.
+The latest completed [TestYard Actions run](https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609155) passed 8/8 checks. Its `playwright-report` artifact contains the HTML and JUnit output. Local Docker is not installed in the development environment, so Compose was validated in GitHub Actions. The dashboard will show per-case counts/output after the sanitized summary workflow is merged and produces a new run. The API sandbox is in-memory and is reset when its service restarts.
