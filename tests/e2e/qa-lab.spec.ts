@@ -201,15 +201,15 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
   await expect(page.locator("#testyard-status")).toHaveText("Passed");
   await expect(page.locator("#testyard-meta")).toContainText("#5");
   await expect(page.locator("#testyard-meta")).toContainText("b65fcd3");
-  const latestRunLink = page.locator("#testyard-run-link");
-  await expect(latestRunLink).toHaveAttribute("href", testyardRun.actionsUrl);
-  await expect(latestRunLink).toHaveText("View latest Playwright run ↗");
   await expect(page.locator(".testyard-links a")).toHaveCount(2);
+  await expect(page.locator(".testyard-links a").nth(0)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/blob/develop/docs/test-plan.md");
   await expect(page.locator(".testyard-links a").nth(1)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/tree/develop/features");
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
-  await expect(page.locator("#testyard-history-list a")).toContainText("Run #4");
-  await expect(page.locator("#testyard-history-list a")).toHaveAttribute("href", previousRun.actionsUrl);
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(2);
+  await expect(page.locator("#testyard-history-list a").nth(0)).toContainText("Run #5");
+  await expect(page.locator("#testyard-history-list a").nth(0)).toHaveAttribute("href", testyardRun.actionsUrl);
+  await expect(page.locator("#testyard-history-list a").nth(1)).toContainText("Run #4");
+  await expect(page.locator("#testyard-history-list a").nth(1)).toHaveAttribute("href", previousRun.actionsUrl);
 });
 
 test("[PF-TY-002] should show failed TestYard runs and reject unsafe history links @regression", async ({ portfolio, page, qaLab }) => {
@@ -226,7 +226,7 @@ test("[PF-TY-002] should show failed TestYard runs and reject unsafe history lin
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Failed");
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(2);
 });
 
 test("[PF-TY-003] should keep TestYard pending when no completed run has been published @regression", async ({ portfolio, page, qaLab }) => {

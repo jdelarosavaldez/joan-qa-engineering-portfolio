@@ -361,7 +361,6 @@ function safeTestyardActionsUrl(value) {
 function renderTestyard(feed, language) {
   const status = document.querySelector("#testyard-status");
   const meta = document.querySelector("#testyard-meta");
-  const runLink = document.querySelector("#testyard-run-link");
   const historyList = document.querySelector("#testyard-history-list");
   const historyEmpty = document.querySelector("#testyard-history-empty");
   const latest = feed?.latestRun;
@@ -380,16 +379,15 @@ function renderTestyard(feed, language) {
     const date = formatQaDate(latest.completedAt, language);
     const runNumber = Number.isInteger(latest.runNumber) && latest.runNumber > 0 ? `#${latest.runNumber}` : null;
     meta.textContent = [runNumber, date, latest.commit].filter(Boolean).join(" · ") || messages.waiting;
-    runLink.href = safeTestyardActionsUrl(latest.actionsUrl);
-  } else {
-    runLink.href = "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml";
   }
 
-  const history = Array.isArray(feed?.history) ? feed.history : [];
+  const history = Array.isArray(feed?.history) ? [...feed.history] : [];
+  if (latest && safeTestyardActionsUrl(latest.actionsUrl) && !history.some((run) => run?.actionsUrl === latest.actionsUrl)) {
+    history.unshift(latest);
+  }
   const validRuns = history.filter((run) =>
     run && Number.isInteger(run.runNumber) && run.runNumber > 0 &&
-    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl) &&
-    run.actionsUrl !== latest?.actionsUrl
+    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl)
   ).slice(0, 10);
   for (const run of validRuns) {
     const item = document.createElement("li");
