@@ -191,15 +191,25 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
     runNumber: 5, status: "success", completedAt: "2026-11-30T18:29:22.000Z", commit: "b65fcd3",
     actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609155",
   };
-  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: testyardRun, history: [testyardRun] } });
+  const previousRun = {
+    runNumber: 4, status: "success", completedAt: "2026-11-29T18:29:22.000Z",
+    actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609154",
+  };
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: testyardRun, history: [testyardRun, previousRun] } });
   await qaLab.reload();
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Passed");
   await expect(page.locator("#testyard-meta")).toContainText("#5");
   await expect(page.locator("#testyard-meta")).toContainText("b65fcd3");
-  await expect(page.locator("#testyard-run-link")).toHaveAttribute("href", testyardRun.actionsUrl);
+  const latestRunLink = page.locator("#testyard-run-link");
+  await expect(latestRunLink).toHaveAttribute("href", testyardRun.actionsUrl);
+  await expect(latestRunLink).toHaveText("View latest Playwright run ↗");
+  await expect(page.locator(".testyard-links a")).toHaveCount(2);
+  await expect(page.locator(".testyard-links a").nth(1)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/tree/develop/features");
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-list a")).toHaveAttribute("href", testyardRun.actionsUrl);
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
+  await expect(page.locator("#testyard-history-list a")).toContainText("Run #4");
+  await expect(page.locator("#testyard-history-list a")).toHaveAttribute("href", previousRun.actionsUrl);
 });
 
 test("[PF-TY-002] should show failed TestYard runs and reject unsafe history links @regression", async ({ portfolio, page, qaLab }) => {
@@ -208,6 +218,8 @@ test("[PF-TY-002] should show failed TestYard runs and reject unsafe history lin
     actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/555",
   };
   await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: failed, history: [failed, {
+    runNumber: 4, status: "failure", actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/554",
+  }, {
     runNumber: 6, status: "failure", actionsUrl: "https://example.com/not-github",
   }] } });
   await qaLab.reload();

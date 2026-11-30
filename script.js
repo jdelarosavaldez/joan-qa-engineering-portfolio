@@ -388,7 +388,8 @@ function renderTestyard(feed, language) {
   const history = Array.isArray(feed?.history) ? feed.history : [];
   const validRuns = history.filter((run) =>
     run && Number.isInteger(run.runNumber) && run.runNumber > 0 &&
-    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl)
+    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl) &&
+    run.actionsUrl !== latest?.actionsUrl
   ).slice(0, 10);
   for (const run of validRuns) {
     const item = document.createElement("li");
