@@ -190,6 +190,17 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
   const testyardRun = {
     runNumber: 5, status: "success", completedAt: "2026-11-30T18:29:22.000Z", commit: "b65fcd3",
     actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609155",
+    passed: 8, failed: 0, skipped: 0, flaky: 0, total: 8, durationMs: 4810,
+    cases: [
+      { caseId: "TC-UI-001", title: "Add an in-stock product to an empty cart and apply free shipping", status: "passed", durationMs: 900 },
+      { caseId: "TC-UI-002", title: "Charge shipping below the free-shipping threshold", status: "passed", durationMs: 850 },
+      { caseId: "TC-UI-003", title: "Apply free shipping at the threshold", status: "passed", durationMs: 820 },
+      { caseId: "TC-UI-004", title: "Keep free shipping above the threshold", status: "passed", durationMs: 810 },
+      { caseId: "TC-API-001", title: "Keep a created user visible only in its sandbox", status: "passed", durationMs: 430 },
+      { caseId: "TC-API-002", title: "Accept a user name at the 100-character limit", status: "passed", durationMs: 400 },
+      { caseId: "TC-API-003", title: "Reject a user name one character above the limit", status: "passed", durationMs: 380 },
+      { caseId: "TC-API-004", title: "Reject a user request with required fields missing", status: "passed", durationMs: 220 },
+    ],
   };
   const previousRun = {
     runNumber: 4, status: "success", completedAt: "2026-11-29T18:29:22.000Z",
@@ -201,6 +212,13 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
   await expect(page.locator("#testyard-status")).toHaveText("Passed");
   await expect(page.locator("#testyard-meta")).toContainText("#5");
   await expect(page.locator("#testyard-meta")).toContainText("b65fcd3");
+  await expect(page.locator("#testyard-metrics")).toBeVisible();
+  await expect(page.locator("#testyard-passed")).toHaveText("8");
+  await expect(page.locator("#testyard-failed")).toHaveText("0");
+  await expect(page.locator("#testyard-total")).toHaveText("8");
+  await expect(page.locator("#testyard-case-list li")).toHaveCount(8);
+  await expect(page.locator("#testyard-case-list")).toContainText("TC-UI-001");
+  await expect(page.locator("#testyard-case-list")).toContainText("TC-API-001");
   await expect(page.locator(".testyard-links a")).toHaveCount(2);
   await expect(page.locator(".testyard-links a").nth(0)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/blob/develop/docs/test-plan.md");
   await expect(page.locator(".testyard-links a").nth(1)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/tree/develop/features");
@@ -216,6 +234,11 @@ test("[PF-TY-002] should show failed TestYard runs and reject unsafe history lin
   const failed = {
     runNumber: 5, status: "failure", completedAt: "2026-11-30T19:00:00.000Z",
     actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/555",
+    passed: 1, failed: 1, skipped: 0, flaky: 0, total: 2, durationMs: 3000,
+    cases: [
+      { caseId: "TC-API-002", title: "Accept a user name at the 100-character limit", status: "passed", durationMs: 800 },
+      { caseId: "TC-API-003", title: "Reject an over-limit user name", status: "failed", durationMs: 1200 },
+    ],
   };
   await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun: failed, history: [failed, {
     runNumber: 4, status: "failure", actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/554",
@@ -225,6 +248,8 @@ test("[PF-TY-002] should show failed TestYard runs and reject unsafe history lin
   await qaLab.reload();
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Failed");
+  await expect(page.locator("#testyard-failed")).toHaveText("1");
+  await expect(page.locator("#testyard-case-list .qa-case-status")).toHaveText(["Passed", "Failed"]);
   await page.locator("#testyard-history").locator("summary").click();
   await expect(page.locator("#testyard-history-list li")).toHaveCount(2);
 });
@@ -235,8 +260,43 @@ test("[PF-TY-003] should keep TestYard pending when no completed run has been pu
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Pending");
   await expect(page.locator("#testyard-meta")).toHaveText("Waiting for a published TestYard CI result.");
+  await expect(page.locator("#testyard-metrics")).toBeHidden();
+  await expect(page.locator("#testyard-case-list li")).toHaveCount(0);
+  await expect(page.locator("#testyard-case-empty")).toHaveText("Case details will appear after a TestYard run completes.");
   await page.locator("#testyard-history").locator("summary").click();
   await expect(page.locator("#testyard-history-empty")).toBeVisible();
+});
+
+test("[PF-TY-004] should render TestYard cases as sanitized text and reject malformed rows @regression", async ({ portfolio, page, qaLab }) => {
+  const latestRun = {
+    runNumber: 5, status: "success", actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/555",
+    passed: 3, failed: 0, skipped: 0, flaky: 0, total: 3,
+    cases: [
+      { caseId: "TC-UI-001", title: "<img src=x onerror=alert(1)>", status: "passed", durationMs: 10 },
+      { caseId: "TC-BAD-001", title: "Bad case ID", status: "passed", durationMs: 10 },
+      { caseId: "TC-UI-002", title: "Invalid status", status: "unknown", durationMs: 10 },
+      { caseId: "TC-UI-003", title: "\u0000\u0001", status: "passed", durationMs: 10 },
+    ],
+  };
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun, history: [latestRun] } });
+  await qaLab.reload();
+  void portfolio;
+  await expect(page.locator("#testyard-case-list li")).toHaveCount(1);
+  await expect(page.locator("#testyard-case-list")).toContainText("<img src=x onerror=alert(1)>");
+  await expect(page.locator("#testyard-case-list img")).toHaveCount(0);
+});
+
+test("[PF-TY-005] should explain when a completed TestYard run has no published case summary @regression", async ({ portfolio, page, qaLab }) => {
+  const latestRun = {
+    runNumber: 5, status: "success", actionsUrl: "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/555",
+  };
+  await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun, history: [latestRun] } });
+  await qaLab.reload();
+  void portfolio;
+  await expect(page.locator("#testyard-status")).toHaveText("Passed");
+  await expect(page.locator("#testyard-metrics")).toBeHidden();
+  await expect(page.locator("#testyard-case-list li")).toHaveCount(0);
+  await expect(page.locator("#testyard-case-empty")).toHaveText("Detailed case results have not been published for this run yet.");
 });
 
 test("[PF-QA-009] should show no sample rows when published case details are unavailable @regression", async ({ portfolio, page, qaLab }) => {

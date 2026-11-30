@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#102b32" />
     <meta name="description" content="Joan De la Rosa — QA Engineer focused on thoughtful manual testing and test automation." data-en="Joan De la Rosa — QA Engineer focused on thoughtful manual testing and test automation." data-es="Joan De la Rosa — ingeniero de QA enfocado en pruebas manuales y automatización de pruebas." />
     <title>Joan De la Rosa — QA Engineer</title>
-    <link rel="stylesheet" href="./styles.css?v=qa-lab-design-20261124i" />
-    <script src="./script.js?v=qa-lab-design-20261124f" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=qa-lab-design-20261130a" />
+    <script src="./script.js?v=qa-lab-design-20261130a" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
@@ -152,6 +152,24 @@
           <p class="qa-run-summary-meta" id="testyard-meta" data-en="Waiting for a published TestYard CI result." data-es="Esperando un resultado publicado de CI de TestYard.">Waiting for a published TestYard CI result.</p>
           <p class="testyard-note" data-en="TestYard runs locally in GitHub Actions. Expand a run below to review its Playwright report and evidence."
              data-es="TestYard se ejecuta localmente en GitHub Actions. Despliega una ejecución para revisar su reporte Playwright y evidencia.">TestYard runs locally in GitHub Actions. Expand a run below to review its Playwright report and evidence.</p>
+          <dl class="qa-metrics testyard-metrics" id="testyard-metrics" hidden>
+            <div><dt data-en="Passed" data-es="Aprobadas">Passed</dt><dd id="testyard-passed" data-qa-metric="passed">—</dd></div>
+            <div><dt data-en="Failed" data-es="Fallidas">Failed</dt><dd id="testyard-failed" data-qa-metric="failed">—</dd></div>
+            <div><dt data-en="Skipped" data-es="Omitidas">Skipped</dt><dd id="testyard-skipped" data-qa-metric="skipped">—</dd></div>
+            <div><dt data-en="Flaky" data-es="Inestables">Flaky</dt><dd id="testyard-flaky" data-qa-metric="flaky">—</dd></div>
+            <div><dt data-en="Total" data-es="Total">Total</dt><dd id="testyard-total">—</dd></div>
+            <div><dt data-en="Duration" data-es="Duración">Duration</dt><dd id="testyard-duration">—</dd></div>
+          </dl>
+          <section class="qa-terminal testyard-terminal" aria-labelledby="testyard-terminal-title">
+            <div class="qa-terminal-head">
+              <h4 id="testyard-terminal-title" data-en="Test case output" data-es="Resultado de los casos">Test case output</h4>
+              <span id="testyard-case-count" class="qa-case-count">0 test cases</span>
+            </div>
+            <p class="qa-terminal-note" data-en="Sanitized Playwright results from the latest TestYard CI run." data-es="Resultados Playwright depurados de la última ejecución de TestYard CI.">Sanitized Playwright results from the latest TestYard CI run.</p>
+            <ol class="qa-case-list" id="testyard-case-list" aria-labelledby="testyard-terminal-title" tabindex="-1"></ol>
+            <p class="qa-case-empty" id="testyard-case-empty" data-en="Detailed case results have not been published for this run yet." data-es="Aún no se han publicado los resultados detallados de esta ejecución.">Detailed case results have not been published for this run yet.</p>
+            <p class="qa-case-empty" id="testyard-cases-truncated" data-en="Additional case results were omitted from this summary." data-es="Se omitieron más resultados de casos en este resumen." hidden></p>
+          </section>
           <div class="pipeline-links testyard-links">
             <a href="https://github.com/jdelarosavaldez/qa-practice-testyard/blob/develop/docs/test-plan.md" target="_blank" rel="noreferrer" data-en="Test plan ↗" data-es="Plan de pruebas ↗">Test plan ↗</a>
             <a href="https://github.com/jdelarosavaldez/qa-practice-testyard/tree/develop/features" target="_blank" rel="noreferrer" data-en="Gherkin scenarios ↗" data-es="Escenarios Gherkin ↗">Gherkin scenarios ↗</a>
