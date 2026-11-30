@@ -28,7 +28,7 @@ export class QaLab {
     this.page = page;
     this.root = page.locator("#qa-lab");
     this.heading = this.root.getByRole("heading", { level: 2 });
-    this.status = this.root.locator("[data-qa-status]");
+    this.status = this.root.locator("#qa-status");
     this.runMeta = this.root.locator("#qa-run-meta");
     this.pendingMessage = this.root.locator("#qa-empty");
     this.chart = this.root.locator("#qa-history-chart");

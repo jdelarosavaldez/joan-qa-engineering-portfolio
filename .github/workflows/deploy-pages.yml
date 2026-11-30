@@ -7,6 +7,8 @@ on:
     workflows: ["Portfolio quality checks"]
     types: [completed]
     branches: [main]
+  schedule:
+    - cron: "17 * * * *"
 
 permissions:
   contents: read
@@ -33,9 +35,10 @@ jobs:
 
   prepare-deploy:
     if: >-
-      github.event_name == 'workflow_run' &&
+      (github.event_name == 'workflow_run' &&
       github.event.workflow_run.head_branch == 'main' &&
-      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
+      (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')) ||
+      github.event_name == 'schedule'
     runs-on: ubuntu-latest
     outputs:
       current: ${{ steps.freshness.outputs.current }}
@@ -46,13 +49,13 @@ jobs:
       - name: Check out tested revision
         uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.workflow_run.head_sha }}
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - name: Skip if a newer main revision exists
         id: freshness
         env:
           GH_TOKEN: ${{ github.token }}
-          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           current_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
           if [ "$current_sha" = "$EXPECTED_SHA" ]; then
@@ -62,7 +65,7 @@ jobs:
             echo "A newer main revision exists; skipping this stale deployment."
           fi
       - name: Download the sanitized summary from the completed CI run
-        if: steps.freshness.outputs.current == 'true'
+        if: github.event_name == 'workflow_run' && steps.freshness.outputs.current == 'true'
         uses: actions/download-artifact@v4
         continue-on-error: true
         with:

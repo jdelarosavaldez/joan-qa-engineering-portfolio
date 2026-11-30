@@ -4,7 +4,7 @@ const repository = process.env.GITHUB_REPOSITORY;
 const token = process.env.GITHUB_TOKEN;
 const currentRunId = String(process.env.QA_WORKFLOW_RUN_ID || "");
 const summaryPath = "qa-artifacts/qa-summary/qa-summary.json";
-if (!repository || !token || !currentRunId) throw new Error("Missing required workflow context.");
+if (!repository || !token) throw new Error("Missing required workflow context.");
 
 let summary = null;
 try {
@@ -42,6 +42,43 @@ try {
     }));
 } catch {
   // Preserve the static site deploy even if the optional history request is unavailable.
+}
+
+let previousFeed = null;
+if (!currentRunId) {
+  const [owner, name] = repository.split("/");
+  try {
+    const response = await fetch(`https://${owner}.github.io/${name}/data/qa-lab-results.json`, { cache: "no-store" });
+    if (response.ok) previousFeed = await response.json();
+  } catch {
+    // Keep publishing the project feed when the previous Pages deployment cannot be read.
+  }
+}
+
+let testyard = { latestRun: null, history: [] };
+try {
+  const response = await fetch("https://api.github.com/repos/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml/runs?branch=develop&status=completed&per_page=20", {
+    headers: {
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+  });
+  if (!response.ok) throw new Error(`TestYard Actions history request returned HTTP ${response.status}.`);
+  const result = await response.json();
+  testyard.history = (result.workflow_runs || [])
+    .filter((run) => run.head_branch === "develop" && ["push", "workflow_dispatch"].includes(run.event) && ["success", "failure"].includes(run.conclusion))
+    .slice(0, 10)
+    .map((run) => ({
+      runId: String(run.id),
+      runNumber: Number(run.run_number),
+      status: run.conclusion,
+      completedAt: run.updated_at,
+      commit: String(run.head_sha || "").slice(0, 7) || null,
+      actionsUrl: run.html_url,
+    }));
+  testyard.latestRun = testyard.history[0] || null;
+} catch {
+  // TestYard is an optional feed; never prevent the portfolio deployment.
 }
 
 const conclusion = process.env.QA_WORKFLOW_CONCLUSION;
@@ -82,8 +119,9 @@ const currentEvent = ["success", "failure"].includes(conclusion) ? {
 } : null;
 const previousRuns = history.filter((run) => run.runId !== currentRunId);
 const withCurrent = currentEvent ? [currentEvent, ...previousRuns].slice(0, 10) : previousRuns.slice(0, 10);
-const latestRun = currentEvent || withCurrent[0] || null;
-const output = { schemaVersion: 2, latestRun, history: withCurrent };
+const latestRun = currentEvent || previousFeed?.latestRun || withCurrent[0] || null;
+const portfolioHistory = currentEvent ? withCurrent : previousFeed?.history || withCurrent;
+const output = { schemaVersion: 3, latestRun, history: portfolioHistory, testyard };
 
 await mkdir("dist/data", { recursive: true });
 await writeFile("dist/data/qa-lab-results.json", JSON.stringify(output, null, 2) + "\n", "utf8");

@@ -321,10 +321,11 @@ function renderQaLab(payload) {
   if (!qaStatus) return;
   const language = currentQaLanguage();
   const messages = qaMessages[language];
-  const latest = [1, 2].includes(payload?.schemaVersion) ? payload.latestRun : null;
+  const latest = [1, 2, 3].includes(payload?.schemaVersion) ? payload.latestRun : null;
 
   if (!latest || !["success", "failure"].includes(latest.status)) {
     renderQaPending(language, qaLabFeedInvalid);
+    renderTestyard(payload?.testyard, language);
     return;
   }
 
@@ -350,6 +351,59 @@ function renderQaLab(payload) {
   renderQaCases(latest.cases, language, latest.casesTruncated === true);
   const history = normalizeQaHistory(payload?.history);
   renderQaHistory(history, language);
+  renderTestyard(payload?.testyard, language);
+}
+
+function safeTestyardActionsUrl(value) {
+  return typeof value === "string" && /^https:\/\/github\.com\/jdelarosavaldez\/qa-practice-testyard\/actions\/runs\/\d+$/.test(value) ? value : null;
+}
+
+function renderTestyard(feed, language) {
+  const status = document.querySelector("#testyard-status");
+  const meta = document.querySelector("#testyard-meta");
+  const runLink = document.querySelector("#testyard-run-link");
+  const historyList = document.querySelector("#testyard-history-list");
+  const historyEmpty = document.querySelector("#testyard-history-empty");
+  const latest = feed?.latestRun;
+  const messages = language === "es"
+    ? { pending: "Pendiente", success: "Aprobado", failure: "Fallido", waiting: "Esperando un resultado publicado de CI de TestYard.", date: "Ejecución", run: "Ejecución", historyEmpty: "Aún no hay ejecuciones completadas." }
+    : { pending: "Pending", success: "Passed", failure: "Failed", waiting: "Waiting for a published TestYard CI result.", date: "Run", run: "Run", historyEmpty: "No completed runs are available yet." };
+
+  historyList.replaceChildren();
+  historyEmpty.hidden = true;
+  status.textContent = messages.pending;
+  status.dataset.qaStatus = "pending";
+  meta.textContent = messages.waiting;
+  if (latest && ["success", "failure"].includes(latest.status) && safeTestyardActionsUrl(latest.actionsUrl)) {
+    status.textContent = messages[latest.status];
+    status.dataset.qaStatus = latest.status;
+    const date = formatQaDate(latest.completedAt, language);
+    const runNumber = Number.isInteger(latest.runNumber) && latest.runNumber > 0 ? `#${latest.runNumber}` : null;
+    meta.textContent = [runNumber, date, latest.commit].filter(Boolean).join(" · ") || messages.waiting;
+    runLink.href = safeTestyardActionsUrl(latest.actionsUrl);
+  } else {
+    runLink.href = "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml";
+  }
+
+  const history = Array.isArray(feed?.history) ? feed.history : [];
+  const validRuns = history.filter((run) =>
+    run && Number.isInteger(run.runNumber) && run.runNumber > 0 &&
+    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl)
+  ).slice(0, 10);
+  for (const run of validRuns) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    const label = run.status === "success" ? messages.success : messages.failure;
+    const date = formatQaDate(run.completedAt, language);
+    link.href = safeTestyardActionsUrl(run.actionsUrl);
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = [`${messages.run} #${run.runNumber}`, label, date].filter(Boolean).join(" · ");
+    item.append(link);
+    historyList.append(item);
+  }
+  historyEmpty.hidden = validRuns.length > 0;
+  historyEmpty.textContent = messages.historyEmpty;
 }
 
 
@@ -508,8 +562,8 @@ async function loadQaLab() {
       qaLabData = await response.json();
       qaLabFeedInvalid = !qaLabData ||
         typeof qaLabData !== "object" ||
-        ![1, 2].includes(qaLabData.schemaVersion) ||
-        (qaLabData.schemaVersion === 2 && qaLabData.latestRun !== null && !Array.isArray(qaLabData.latestRun?.cases)) ||
+        ![1, 2, 3].includes(qaLabData.schemaVersion) ||
+        ([2, 3].includes(qaLabData.schemaVersion) && qaLabData.latestRun !== null && !Array.isArray(qaLabData.latestRun?.cases)) ||
         !Object.hasOwn(qaLabData, "latestRun") ||
         !Array.isArray(qaLabData.history);
     } catch {
