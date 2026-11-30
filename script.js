@@ -230,6 +230,8 @@ const qaHistoryEmpty = document.querySelector("#qa-history-empty");
 const qaEmpty = document.querySelector("#qa-empty");
 const qaCaseList = document.querySelector("#qa-case-list");
 const testyardMetrics = document.querySelector("#testyard-metrics");
+const testyardRunDetails = document.querySelector("#testyard-run-details");
+const testyardRunLink = document.querySelector("#testyard-run-link");
 const testyardCaseList = document.querySelector("#testyard-case-list");
 const testyardCaseEmpty = document.querySelector("#testyard-case-empty");
 const testyardCaseCount = document.querySelector("#testyard-case-count");
@@ -389,11 +391,15 @@ function renderTestyard(feed, language) {
   const historyEmpty = document.querySelector("#testyard-history-empty");
   const latest = feed?.latestRun;
   const messages = language === "es"
-    ? { pending: "Pendiente", success: "Aprobado", failure: "Fallido", waiting: "Esperando un resultado publicado de CI de TestYard.", run: "Ejecución", historyEmpty: "Aún no hay ejecuciones completadas.", caseEmpty: "Aún no se publican resultados detallados para esta ejecución.", caseUnavailable: "Los detalles aparecerán cuando termine una ejecución de TestYard.", casesOne: "caso de prueba", casesMany: "casos de prueba", casesTruncated: (count) => `Se muestran ${count} casos; se omitieron más.`, caseStatus: { passed: "Aprobado", failed: "Fallido", skipped: "Omitido", flaky: "Inestable" } }
-    : { pending: "Pending", success: "Passed", failure: "Failed", waiting: "Waiting for a published TestYard CI result.", run: "Run", historyEmpty: "No completed runs are available yet.", caseEmpty: "Detailed case results have not been published for this run yet.", caseUnavailable: "Case details will appear after a TestYard run completes.", casesOne: "test case", casesMany: "test cases", casesTruncated: (count) => `Showing ${count} cases; more were omitted.`, caseStatus: { passed: "Passed", failed: "Failed", skipped: "Skipped", flaky: "Flaky" } };
+    ? { pending: "Pendiente", success: "Aprobado", failure: "Fallido", waiting: "Esperando un resultado publicado de CI de TestYard.", run: "Ejecución", historyEmpty: "Aún no hay ejecuciones anteriores.", caseEmpty: "Aún no se publican resultados detallados para esta ejecución.", caseUnavailable: "Los detalles aparecerán cuando termine una ejecución de TestYard.", casesOne: "caso de prueba", casesMany: "casos de prueba", casesTruncated: (count) => `Se muestran ${count} casos; se omitieron más.`, caseStatus: { passed: "Aprobado", failed: "Fallido", skipped: "Omitido", flaky: "Inestable" } }
+    : { pending: "Pending", success: "Passed", failure: "Failed", waiting: "Waiting for a published TestYard CI result.", run: "Run", historyEmpty: "No earlier runs are available yet.", caseEmpty: "Detailed case results have not been published for this run yet.", caseUnavailable: "Case details will appear after a TestYard run completes.", casesOne: "test case", casesMany: "test cases", casesTruncated: (count) => `Showing ${count} cases; more were omitted.`, caseStatus: { passed: "Passed", failed: "Failed", skipped: "Skipped", flaky: "Flaky" } };
 
   historyList.replaceChildren();
   historyEmpty.hidden = true;
+  testyardRunDetails.hidden = true;
+  testyardRunDetails.open = false;
+  testyardRunLink.hidden = true;
+  testyardRunLink.removeAttribute("href");
   testyardCaseList.replaceChildren();
   testyardCasesTruncated.hidden = true;
   testyardMetrics.hidden = true;
@@ -402,6 +408,9 @@ function renderTestyard(feed, language) {
   status.dataset.qaStatus = "pending";
   meta.textContent = messages.waiting;
   if (latest && ["success", "failure"].includes(latest.status) && safeTestyardActionsUrl(latest.actionsUrl)) {
+    testyardRunDetails.hidden = false;
+    testyardRunLink.hidden = false;
+    testyardRunLink.href = safeTestyardActionsUrl(latest.actionsUrl);
     status.textContent = messages[latest.status];
     status.dataset.qaStatus = latest.status;
     const date = formatQaDate(latest.completedAt, language);
@@ -453,12 +462,10 @@ function renderTestyard(feed, language) {
   updateTestyardCaseListFocusability();
 
   const history = Array.isArray(feed?.history) ? [...feed.history] : [];
-  if (latest && safeTestyardActionsUrl(latest.actionsUrl) && !history.some((run) => run?.actionsUrl === latest.actionsUrl)) {
-    history.unshift(latest);
-  }
   const validRuns = history.filter((run) =>
     run && Number.isInteger(run.runNumber) && run.runNumber > 0 &&
-    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl)
+    ["success", "failure"].includes(run.status) && safeTestyardActionsUrl(run.actionsUrl) &&
+    run.actionsUrl !== latest?.actionsUrl
   ).slice(0, 10);
   for (const run of validRuns) {
     const item = document.createElement("li");

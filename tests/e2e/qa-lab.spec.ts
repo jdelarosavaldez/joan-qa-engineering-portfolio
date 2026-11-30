@@ -65,13 +65,13 @@ test("[PF-QA-001] should show Pending and em-dash metrics before CI evidence exi
 test("[PF-QA-002] should keep latest-run metrics visible and reveal execution details with the keyboard @regression", async ({ portfolio, page, qaLab }) => {
   await publishFeed(page, successfulFeed);
   await qaLab.reload();
-  await expect(page.getByRole("heading", { name: "Latest run", level: 3 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Portfolio Playwright · latest run", level: 3 })).toBeVisible();
   await expect(qaLab.status).toHaveAttribute("role", "status");
   await expect(qaLab.status.locator("xpath=ancestor::summary")).toHaveCount(0);
   await expect(qaLab.status).toHaveText("Passed");
   await expect(qaLab.runMeta).toContainText("#21");
   await expect(qaLab.runMeta).toContainText("Nov");
-  await expect(qaLab.runDetailsToggle).toContainText("Show execution details");
+  await expect(qaLab.runDetailsToggle).toContainText("Show portfolio Playwright cases");
   await expect(qaLab.runDetails).not.toHaveAttribute("open", "");
   await expect(qaLab.passed).toBeVisible();
   await expect(qaLab.passed).toHaveText("3");
@@ -98,7 +98,7 @@ test("[PF-QA-002] should keep latest-run metrics visible and reveal execution de
   await portfolio.language.option("es").click();
   await expect(qaLab.status).toHaveText("Aprobado");
   await expect(qaLab.heading).toHaveText("Laboratorio de QA");
-  await expect(page.getByRole("heading", { name: "Última ejecución", level: 3 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Playwright del portafolio · última ejecución", level: 3 })).toBeVisible();
   await expect(qaLab.caseRow("PF-HOME-001")).toContainText("Aprobado");
   await expect(qaLab.chart).toHaveAttribute("aria-label", /Resultados de CI/);
   expect(await qaLab.chartAxisLabelsClearGridline()).toBe(true);
@@ -216,6 +216,12 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
   await expect(page.locator("#testyard-passed")).toHaveText("8");
   await expect(page.locator("#testyard-failed")).toHaveText("0");
   await expect(page.locator("#testyard-total")).toHaveText("8");
+  await expect(page.getByRole("heading", { name: "TestYard · UI + API latest run", level: 3 })).toBeVisible();
+  await expect(page.locator("#testyard-run-details")).toBeVisible();
+  await expect(page.locator("#testyard-run-details")).not.toHaveAttribute("open", "");
+  await expect(page.locator("#testyard-run-link")).toHaveAttribute("href", testyardRun.actionsUrl);
+  await expect(page.locator("#testyard-case-list")).toBeHidden();
+  await page.locator("#testyard-run-details").locator("summary").click();
   await expect(page.locator("#testyard-case-list li")).toHaveCount(8);
   await expect(page.locator("#testyard-case-list")).toContainText("TC-UI-001");
   await expect(page.locator("#testyard-case-list")).toContainText("TC-API-001");
@@ -223,11 +229,10 @@ test("[PF-TY-001] should publish the latest completed TestYard run and link to i
   await expect(page.locator(".testyard-links a").nth(0)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/blob/develop/docs/test-plan.md");
   await expect(page.locator(".testyard-links a").nth(1)).toHaveAttribute("href", "https://github.com/jdelarosavaldez/qa-practice-testyard/tree/develop/features");
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-list li")).toHaveCount(2);
-  await expect(page.locator("#testyard-history-list a").nth(0)).toContainText("Run #5");
-  await expect(page.locator("#testyard-history-list a").nth(0)).toHaveAttribute("href", testyardRun.actionsUrl);
-  await expect(page.locator("#testyard-history-list a").nth(1)).toContainText("Run #4");
-  await expect(page.locator("#testyard-history-list a").nth(1)).toHaveAttribute("href", previousRun.actionsUrl);
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
+  await expect(page.locator("#testyard-history-list a")).toContainText("Run #4");
+  await expect(page.locator("#testyard-history-list a")).toHaveAttribute("href", previousRun.actionsUrl);
+  await expect(page.locator("#testyard-history-list a")).not.toHaveAttribute("href", testyardRun.actionsUrl);
 });
 
 test("[PF-TY-002] should show failed TestYard runs and reject unsafe history links @regression", async ({ portfolio, page, qaLab }) => {
@@ -249,9 +254,10 @@ test("[PF-TY-002] should show failed TestYard runs and reject unsafe history lin
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Failed");
   await expect(page.locator("#testyard-failed")).toHaveText("1");
+  await page.locator("#testyard-run-details").locator("summary").click();
   await expect(page.locator("#testyard-case-list .qa-case-status")).toHaveText(["Passed", "Failed"]);
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-list li")).toHaveCount(2);
+  await expect(page.locator("#testyard-history-list li")).toHaveCount(1);
 });
 
 test("[PF-TY-003] should keep TestYard pending when no completed run has been published @regression", async ({ portfolio, page, qaLab }) => {
@@ -264,7 +270,7 @@ test("[PF-TY-003] should keep TestYard pending when no completed run has been pu
   await expect(page.locator("#testyard-case-list li")).toHaveCount(0);
   await expect(page.locator("#testyard-case-empty")).toHaveText("Case details will appear after a TestYard run completes.");
   await page.locator("#testyard-history").locator("summary").click();
-  await expect(page.locator("#testyard-history-empty")).toBeVisible();
+  await expect(page.locator("#testyard-history-empty")).toHaveText("No earlier runs are available yet.");
 });
 
 test("[PF-TY-004] should render TestYard cases as sanitized text and reject malformed rows @regression", async ({ portfolio, page, qaLab }) => {
@@ -281,6 +287,7 @@ test("[PF-TY-004] should render TestYard cases as sanitized text and reject malf
   await publishFeed(page, { ...successfulFeed, schemaVersion: 3, testyard: { latestRun, history: [latestRun] } });
   await qaLab.reload();
   void portfolio;
+  await page.locator("#testyard-run-details").locator("summary").click();
   await expect(page.locator("#testyard-case-list li")).toHaveCount(1);
   await expect(page.locator("#testyard-case-list")).toContainText("<img src=x onerror=alert(1)>");
   await expect(page.locator("#testyard-case-list img")).toHaveCount(0);
@@ -295,6 +302,7 @@ test("[PF-TY-005] should explain when a completed TestYard run has no published 
   void portfolio;
   await expect(page.locator("#testyard-status")).toHaveText("Passed");
   await expect(page.locator("#testyard-metrics")).toBeHidden();
+  await page.locator("#testyard-run-details").locator("summary").click();
   await expect(page.locator("#testyard-case-list li")).toHaveCount(0);
   await expect(page.locator("#testyard-case-empty")).toHaveText("Detailed case results have not been published for this run yet.");
 });
