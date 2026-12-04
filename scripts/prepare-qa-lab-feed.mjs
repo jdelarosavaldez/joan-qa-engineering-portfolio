@@ -66,16 +66,22 @@ try {
   } catch {
     // A missing optional summary must not prevent status and history from publishing.
   }
-  const response = await fetch("https://api.github.com/repos/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml/runs?branch=develop&status=completed&per_page=20", {
-    headers: {
-      Accept: "application/vnd.github+json",
-      "X-GitHub-Api-Version": "2022-11-28",
-    },
-  });
-  if (!response.ok) throw new Error(`TestYard Actions history request returned HTTP ${response.status}.`);
-  const result = await response.json();
-  testyard.history = (result.workflow_runs || [])
-    .filter((run) => run.head_branch === "develop" && ["push", "workflow_dispatch"].includes(run.event) && ["success", "failure"].includes(run.conclusion))
+  const testyardBranches = ["main", "develop"];
+  const branchResults = await Promise.all(testyardBranches.map(async (branch) => {
+    const response = await fetch(`https://api.github.com/repos/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml/runs?branch=${branch}&status=completed&per_page=20`, {
+      headers: {
+        Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+    });
+    if (!response.ok) throw new Error(`TestYard Actions history request for ${branch} returned HTTP ${response.status}.`);
+    const result = await response.json();
+    return result.workflow_runs || [];
+  }));
+  const uniqueRuns = [...new Map(branchResults.flat().map((run) => [String(run.id), run])).values()];
+  testyard.history = uniqueRuns
+    .filter((run) => ["main", "develop"].includes(run.head_branch) && ["push", "workflow_dispatch"].includes(run.event) && ["success", "failure"].includes(run.conclusion))
+    .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at))
     .slice(0, 10)
     .map((run) => {
       const runId = String(run.id);
