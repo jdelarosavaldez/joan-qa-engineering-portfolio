@@ -4,7 +4,7 @@
 
 The separate TestYard project runs its UI and API checks in GitHub Actions. The QA Lab reads a sanitized feed and displays the latest eligible run, its case results, and recent run history. This page does not pin a run number; open the QA Lab for the current result.
 
-The feed includes completed pushes and manual runs on `develop`. Pull request checks still validate changes, but they are not published as TestYard dashboard runs. Only a summary with approved fields is published; each displayed run links to its Actions evidence.
+The feed includes completed pushes and manual runs on `main` and `develop`. Pull request checks still validate changes, but they are not published as TestYard dashboard runs. Only a summary with approved fields is published; each displayed run links to its Actions evidence.
 
 ## Project
 
