@@ -2,24 +2,26 @@
 
 ## Status
 
-**Initial CI checks verified; dashboard case details in progress.** The latest completed TestYard run (#5) passed all 8 UI/API checks in GitHub Actions using Docker Compose. The portfolio currently publishes run status/history; a follow-up is adding real counts and case rows from a sanitized summary. No results are simulated.
+The separate TestYard project runs its UI and API checks in GitHub Actions. The QA Lab reads a sanitized feed and displays the latest eligible run, its case results, and recent run history. This page does not pin a run number; open the QA Lab for the current result.
+
+The feed includes completed pushes and manual runs on `develop`. Pull request checks still validate changes, but they are not published as TestYard dashboard runs. Only a summary with approved fields is published; each displayed run links to its Actions evidence.
 
 ## Project
 
-[Open the separate practice repository](https://github.com/jdelarosavaldez/qa-practice-testyard). It contains a local copy of the TestYard practice application and the automation suite, so core checks do not rely on a public demo being available.
+[Open the separate practice repository](https://github.com/jdelarosavaldez/qa-practice-testyard). It contains a local copy of the TestYard practice application with its MIT license and upstream attribution. Core checks do not rely on the public demo.
 
 ## Approach
 
-- **Target:** the local TestYard copy; the CI run starts it with Compose and checks UI behavior and API sandbox isolation.
+- **Target:** the local TestYard copy, started by Docker Compose in CI with a health check on `/api/health`.
 - **Automation:** Playwright + TypeScript with Page Object Model (POM).
-- **Scenario notes:** Gherkin `.feature` files document the scenarios only. They are not run with Cucumber and do not claim a BDD implementation.
-- **CI:** Docker Compose starts the local app and runs the suite in GitHub Actions.
-- **Dashboard:** the QA Lab already shows real status and run history. Sanitized counts and case results are being added; each displayed run links to its Actions evidence.
-
-## Draft scenarios
-
-The Gherkin files document the verified scenarios, including the shopping cart, shipping boundaries, and API sandbox isolation. They are not executed by Cucumber; Playwright + TypeScript POM is the test runner.
+- **Scenario notes:** Gherkin `.feature` files document the scenarios. They are not run with Cucumber.
+- **Coverage:** shopping cart and shipping boundaries in the UI; API sandbox isolation and input validation.
+- **Data:** synthetic UI data and unique API sandbox identifiers. The API state is in memory and resets when the app restarts.
+- **CI:** GitHub Actions runs type checks and Playwright in Chromium, preserves reports, and publishes an allowlisted summary to the `qa-evidence` branch.
+- **Limits:** this initial suite covers Chromium and a small set of UI/API risks. It is not a comprehensive security, accessibility, performance, or cross-browser assessment.
 
 ## Evidence
 
-The latest completed [TestYard Actions run](https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46484609155) passed 8/8 checks. Its `playwright-report` artifact contains the HTML and JUnit output. Local Docker is not installed in the development environment, so Compose was validated in GitHub Actions. The dashboard will show per-case counts/output after the sanitized summary workflow is merged and produces a new run. The API sandbox is in-memory and is reset when its service restarts.
+Open the [live QA Lab](https://jdelarosavaldez.github.io/joan-qa-engineering-portfolio/#qa-lab) for the current TestYard status and recent eligible runs. Its case rows and counts come from the sanitized summary for the latest published run; older history entries link to their actual Actions runs.
+
+The [TestYard Actions workflow](https://github.com/jdelarosavaldez/qa-practice-testyard/actions/workflows/playwright.yml) retains the detailed HTML and JUnit reports as run artifacts. Results shown on the portfolio are never simulated.
