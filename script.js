@@ -1,6 +1,6 @@
 const languageButtons = [...document.querySelectorAll("[data-language-choice]")];
 const translatableElements = document.querySelectorAll("[data-en][data-es]");
-const pageTitle = "Joan De la Rosa — QA Engineer";
+const pageTitle = "Joan De la Rosa — Senior Software QA Engineer | SDET";
 let qaLabReady = false;
 const welcomeBanner = document.querySelector("#welcome-banner");
 const welcomeMessage = document.querySelector("#welcome-message");

@@ -1,10 +1,10 @@
 import { type Locator, type Page } from "@playwright/test";
 
-export class AboutSection {
+export class ExperienceSection {
   readonly root: Locator;
 
   constructor(page: Page) {
-    this.root = page.locator("#about");
+    this.root = page.locator("#cv");
   }
 
   heading(name: string): Locator {
@@ -12,6 +12,6 @@ export class AboutSection {
   }
 
   get description(): Locator {
-    return this.root.locator(".about-copy > p");
+    return this.root.locator(".cv-intro > p");
   }
 }

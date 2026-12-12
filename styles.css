@@ -100,14 +100,41 @@ h1 span:last-child { white-space: nowrap; }
 .station-notes p { position: absolute; left: 50%; width: min(26rem, 90%); margin: 0; padding: .65rem .9rem; border-radius: 8px; background: var(--bone); color: var(--petrol); font-size: .95rem; line-height: 1.4; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); pointer-events: none; transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms; }
 .station-notes p.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; transition-delay: 0s; }
 .bio { width: min(43rem, 72%); margin: 1.35rem 0 0 auto; font-family: "Literata", Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.58; color: var(--bone); }
-.about-link { display: flex; width: fit-content; min-height: 44px; align-items: center; margin: 1.1rem 0 0 auto; color: var(--bone); font-size: .95rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .25rem; }
-.about { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(15rem, .85fr); gap: clamp(2rem, 7vw, 7rem); margin: 0 0 1rem; padding: clamp(2rem, 4.5vw, 4rem); border: 1px solid rgb(247 243 232 / 34%); border-radius: 14px; }
-.about-copy h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.12; }
-.about-copy p { max-width: 58ch; margin: 1.8rem 0 0; color: var(--muted-bone); font-family: "Literata", Georgia, serif; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.58; text-wrap: pretty; }
-.practice h3 { margin: 0 0 1.5rem; color: var(--muted-bone); font-size: .85rem; font-weight: 700; letter-spacing: .04em; }
-.practice ul { margin: 0; padding: 0; list-style: none; }
-.practice li { padding: 1.2rem 0; border-top: 1px solid rgb(247 243 232 / 30%); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.4; text-wrap: balance; }
-.practice li:last-child { border-bottom: 1px solid rgb(247 243 232 / 30%); }
+.experience-link { display: flex; width: fit-content; min-height: 44px; align-items: center; margin: 1.1rem 0 0 auto; color: var(--bone); font-size: .95rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: .25rem; }
+.cv-section { margin: 0 0 1rem; padding: clamp(2rem, 4.5vw, 4rem); border: 1px solid rgb(247 243 232 / 34%); border-radius: 14px; }
+.cv-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .8fr); gap: 1.5rem 4rem; align-items: end; }
+.cv-intro h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.5rem); line-height: 1.12; }
+.cv-intro > p { max-width: 58ch; margin: 0; color: var(--muted-bone); font-family: "Literata", Georgia, serif; line-height: 1.58; }
+.cv-links { grid-column: 1 / -1; display: flex; gap: 1.2rem; }
+.cv-links a { min-height: 44px; display: inline-flex; align-items: center; color: var(--bone); font-weight: 700; text-underline-offset: .25rem; }
+.experience-list { margin-top: 2rem; padding-top: .5rem; border-top: 1px solid rgb(247 243 232 / 30%); }
+.experience-item { border-bottom: 1px solid rgb(247 243 232 / 30%); }
+.experience-item summary { position: relative; cursor: pointer; list-style: none; padding: 1.25rem 2.5rem 1.25rem 0; }
+.experience-item summary::-webkit-details-marker { display: none; }
+.experience-item summary::after { content: "+"; position: absolute; right: .25rem; top: 1.2rem; color: var(--orange); font-size: 1.5rem; line-height: 1; }
+.experience-item[open] summary::after { content: "−"; }
+.experience-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.25rem; align-items: baseline; }
+.experience-title { font-size: clamp(1.05rem, 1.6vw, 1.3rem); font-weight: 700; line-height: 1.35; }
+.experience-company { grid-column: 1; color: var(--muted-bone); }
+.role-current { display: inline-block; margin-left: .5rem; color: var(--orange); font-size: .78rem; font-weight: 700; }
+.experience-item[open] .experience-title { color: var(--bone); }
+.experience-dates { grid-column: 2; grid-row: 1 / span 2; color: var(--muted-bone); font-size: .9rem; text-align: right; font-variant-numeric: tabular-nums; }
+.experience-body { max-width: 70ch; padding: 0 2rem 1.5rem 0; color: var(--muted-bone); line-height: 1.55; }
+.experience-body p { margin: 0 0 .6rem; }
+.experience-body ul { margin: 0; padding-left: 1.25rem; }
+.experience-body li + li { margin-top: .45rem; }
+.independent-testing { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgb(247 243 232 / 30%); }
+.independent-testing h3 { margin: 0 0 .5rem; color: var(--bone); font-size: 1rem; }
+.independent-testing p { margin: 0; color: var(--muted-bone); line-height: 1.5; }
+.cv-credentials { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgb(247 243 232 / 30%); }
+.cv-credentials > h3 { margin: 0 0 1rem; font-size: 1.1rem; }
+.credential-row { display: grid; grid-template-columns: minmax(9rem, .35fr) minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border-top: 1px solid rgb(247 243 232 / 18%); }
+.credential-row h4 { margin: 0; color: var(--muted-bone); font-size: .9rem; }
+.credential-row p, .credential-row ul { margin: 0; color: var(--bone); line-height: 1.5; }
+.credential-row p span { display: block; color: var(--muted-bone); }
+.credential-row ul { padding-left: 1.1rem; }
+.credential-row li + li { margin-top: .45rem; }
+
 .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5rem; border-top: 1px solid rgb(247 243 232 / 30%); color: var(--muted-bone); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 ::selection { background: var(--orange); color: var(--petrol); }
@@ -149,9 +176,14 @@ h1 span:last-child { white-space: nowrap; }
   .station-notes { min-height: 4.8rem; margin-top: .6rem; }
   .station-notes p { width: 100%; font-size: .9rem; }
   .bio { width: 100%; margin: 1.2rem 0 0; font-size: 1rem; }
-  .about-link { margin-left: 0; }
-  .about { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem; }
-  .about-copy p { margin-top: 1.25rem; }
+  .experience-link { margin-left: 0; }
+  .cv-section { padding: 1.5rem; }
+  .cv-intro { grid-template-columns: 1fr; gap: 1rem; }
+  .experience-heading { grid-template-columns: 1fr; gap: .3rem; }
+  .experience-dates { grid-column: 1; grid-row: auto; text-align: left; }
+  .experience-company { grid-column: 1; }
+  .experience-body { padding-right: 0; }
+  .credential-row { grid-template-columns: 1fr; gap: .3rem; }
   .practice h3 { margin-bottom: 1rem; }
   .site-footer { flex-wrap: wrap; justify-content: flex-start; padding: 1rem 0; }
   .site-footer span:last-child { margin-left: auto; }
