@@ -1,11 +1,11 @@
 # Portfolio test plan
 
-This plan traces browser checks to the portfolio's first implementation slice: the bilingual introduction, quality flow, About section, and responsive presentation. Expected UI text used by assertions lives in `tests/data/test-data.ts`. Each automated case title follows `[PF-*] should <observable expected result> @tag`; case IDs remain stable and tags stay at the end.
+This plan traces browser checks to the portfolio's first implementation slice: the bilingual introduction, quality flow, Experience section, and responsive presentation. Expected UI text used by assertions lives in `tests/data/test-data.ts`. Each automated case title follows `[PF-*] should <observable expected result> @tag`; case IDs remain stable and tags stay at the end.
 
 | Case ID | Priority | Requirement / acceptance criteria | Preconditions | Steps | Expected result | Tags |
 | --- | --- | --- | --- | --- | --- | --- |
 | PF-HOME-001 | P1 | English is the default; identify Joan, role, introduction, and main content. | Fresh browser context. | Open the home page; inspect title, name, role, intro, language state, and main landmark. | English copy and accessible page landmarks are visible. | `@smoke` |
-| PF-NAV-001 | P1 | About navigation works with keyboard. | Home page loaded in English. | Focus “More about my work”; press Enter. | URL targets `#about` and the About heading is visible. | `@regression` |
+| PF-NAV-001 | P1 | Experience navigation works with keyboard. | Home page loaded in English. | Focus “Explore my experience”; press Enter. | URL targets `#cv` and the Experience heading is visible. | `@regression` |
 | PF-I18N-001 | P1 | Spanish selection updates page language, copy, metadata, and flow. | Home page loaded in English. | Select ES and inspect language metadata and representative copy. | `html[lang]`, selected state, meta description, and page copy are Spanish. | `@smoke` |
 | PF-I18N-002 | P2 | Switching back to English clears stale translated copy. | Home page loaded. | Switch to ES and back to EN. | Language state and representative copy return to English. | `@regression` |
 | PF-FLOW-001 | P1 | Four quality stations have accessible names in both languages. | Home page loaded. | Inspect each station in EN, then switch to ES and inspect again. | All stations are visible and their accessible names match the selected language. | `@smoke` |

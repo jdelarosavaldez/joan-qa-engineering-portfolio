@@ -1,13 +1,13 @@
 import { type Locator, type Page } from "@playwright/test";
 import { portfolioTestData, type PortfolioLanguage } from "../data/test-data";
-import { AboutSection } from "./AboutSection";
+import { ExperienceSection } from "./ExperienceSection";
 import { LanguageToggle } from "./components/LanguageToggle";
 import { QualityFlow } from "./components/QualityFlow";
 
 export class HomePage {
   readonly language: LanguageToggle;
   readonly flow: QualityFlow;
-  readonly about: AboutSection;
+  readonly experience: ExperienceSection;
   readonly hero: Locator;
   private readonly page: Page;
 
@@ -16,7 +16,7 @@ export class HomePage {
     this.hero = page.getByRole("region", { name: "Joan De la Rosa" });
     this.language = new LanguageToggle(page);
     this.flow = new QualityFlow(page);
-    this.about = new AboutSection(page);
+    this.experience = new ExperienceSection(page);
   }
 
   async open(): Promise<void> {
@@ -36,8 +36,8 @@ export class HomePage {
     return this.hero.locator(".bio");
   }
 
-  aboutLink(language: PortfolioLanguage = "en"): Locator {
-    return this.page.getByRole("link", { name: portfolioTestData[language].aboutLink });
+  experienceLink(language: PortfolioLanguage = "en"): Locator {
+    return this.page.getByRole("link", { name: portfolioTestData[language].experienceLink });
   }
 
   async documentDimensions(): Promise<{ viewportWidth: number; documentWidth: number }> {
@@ -53,7 +53,7 @@ export class HomePage {
       { name: "role", locator: this.role },
       { name: "quality flow", locator: this.flow.root },
       { name: "introduction", locator: this.introduction },
-      { name: "about link", locator: this.aboutLink(language) },
+      { name: "experience link", locator: this.experienceLink(language) },
     ];
 
     return Promise.all(elements.map(async ({ name, locator }) => {
