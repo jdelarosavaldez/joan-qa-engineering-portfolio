@@ -8,8 +8,8 @@ This portfolio grows through independently runnable milestones. A project moves 
 - [x] Draft public-facing README and this roadmap.
 - [x] Decide language: English by default with an `ES` control for equivalent Spanish content.
 - [x] Add Claude as a manual reviewer and Claude Design as a design exploration tool; Joan reviews and approves proposed changes.
-- [ ] Confirm résumé format, visual system, first artifact/case, and launch scope.
-- [ ] Verify Astro/template versions, license, runtime requirements, and GitHub Pages setup using primary sources.
+- [x] Confirm the public résumé format (bilingual web Experience section; no downloadable PDF), the implemented visual system, the QA Lab and TestYard artifacts, and the launch scope.
+- [x] Verify the selected static-site runtime and GitHub Pages setup; choose the public TestYard practice target and review its MIT license and attribution. Astro and the earlier starter proposal remain paused.
 - [x] Establish the exact GitHub repository and remote before setting the Pages URL/base.
 - [x] Merge the review workflow: Joan owns decisions and merges; Codex implements each authorized slice on a short-lived branch, keeps the PR in draft while work is in progress, and marks it ready for review; Claude reviews and comments when the GitHub integration is active.
 - [x] Review the first homepage view and refine the visual system before expanding beyond this slice.
@@ -21,6 +21,7 @@ This portfolio grows through independently runnable milestones. A project moves 
 - [x] Review the homepage visual proposal with Claude; record Joan's accepted decisions before expanding the site.
 - [x] Keep implementation on a task branch and prepare the first reviewable homepage slice for `main`; Joan merges after review.
 - [x] Implement the initial responsive portfolio view and confirmed introductory content; keep project results and testing out of this slice.
+- [x] Add the bilingual Experience section as the public CV presentation; a downloadable PDF is outside the current scope.
 - [x] Review the rendered site at mobile and desktop before expanding it.
 - [x] Publish the reviewed site on GitHub Pages.
 
@@ -32,18 +33,18 @@ This portfolio grows through independently runnable milestones. A project moves 
 - [x] Add a bilingual QA Lab with a real latest-run summary, a recent Actions outcome chart, and source links.
 - [x] Generate a sanitized summary from Playwright JSON and package it with the Pages deployment; keep raw reports/traces out of the public feed.
 - [x] Add a GitHub Actions entry point for Joan to request a run; the workflow is protected by GitHub repository write access.
-- [ ] Merge the QA Lab PR, then verify that the first main-branch deployment publishes real data and inspect the live EN/ES view.
-- [ ] Decide whether to transfer the current portfolio E2E suite to a separate repository before starting the independent UI/API case study.
+- [x] Merge and verify the QA Lab: the main-branch Pages deployment publishes real run data and the live view supports EN/ES.
+- [x] Keep the portfolio E2E suite in this repository and build the independent UI/API case study in the separate TestYard repository.
 
 ## Milestone 3 — UI and API practice case study
 
 - [x] Create a separate public repository for the TestYard practice project: https://github.com/jdelarosavaldez/qa-practice-testyard
 - [x] Draft Gherkin `.feature` scenario documentation; it is not executable and does not use Cucumber.
-- [ ] Validate the local TestYard runtime, health check, restart behavior, sandbox isolation, and accessible UI locators.
-- [ ] Include a reviewed local copy of TestYard with its MIT license and attribution so project checks do not depend on its public demo.
-- [ ] Implement a small set of verified UI and API checks with Playwright + TypeScript and POM.
-- [ ] Run the app and checks in Docker Compose and GitHub Actions; retain real reports and limitations.
-- [ ] Publish a sanitized, real-run summary from CI to the portfolio QA Lab and link the project plan/evidence.
+- [x] Validate the local TestYard runtime, health check, sandbox isolation, and accessible UI locators.
+- [x] Include a reviewed local copy of TestYard with its MIT license and attribution so project checks do not depend on its public demo.
+- [x] Implement and run UI and API checks with Playwright + TypeScript and POM.
+- [x] Run the app and checks in Docker Compose and GitHub Actions; retain real reports and document limitations.
+- [x] Publish a sanitized, real-run summary from CI to the portfolio QA Lab and link the project plan/evidence.
 
 ## Milestone 4 — Python and Pytest API testing
 
