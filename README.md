@@ -47,15 +47,15 @@ GitHub Actions runs type checks and browser tests for pull requests to `main` an
 
 The homepage includes a bilingual QA Lab with the latest real Playwright run, pass/fail/skip/flaky counts, a recent-run outcome chart, and links to the test plan and CI source files. The result feed is generated during the GitHub Pages deployment from the completed Actions run; it exposes only an allowlisted summary, short commit, and public run links. The site shows Pending when no completed result is published. Workflow history is fetched during deployment and packaged as a static feed, so visitors' browsers do not call the GitHub API. Starting a run opens GitHub Actions and requires an authenticated account with repository write access; credentials are never placed in browser code.
 
-The TestYard practice repository is separate from the portfolio. Its completed push and manual runs on `main` and `develop`, together with the latest allowlisted test summary, are read during Pages deployment and published as a static status, count, case-output, and history feed. Pull request runs are validated but excluded from the published history; an hourly refresh keeps the dashboard current without visitor-side GitHub API calls. The feed includes only case IDs, titles, outcomes, durations, counts, short commit, and public run links. Open the linked Actions run to inspect its HTML/JUnit report and evidence. The live dashboard can lag a TestYard run by up to about one hour.
+The TestYard practice repository is separate from the portfolio. Its completed `develop` runs and latest allowlisted test summary are read during Pages deployment and published as a static status, count, case-output, and history feed; an hourly refresh keeps the dashboard current without visitor-side GitHub API calls. The feed includes only case IDs, titles, outcomes, durations, counts, short commit, and public run links. Open the linked Actions run to inspect its HTML/JUnit report and evidence. The live dashboard can lag a TestYard run by up to about one hour.
 
 The homepage links to the active QA Lab files, the TestYard repository, and the Python/Pytest project roadmap.
 
 ## Portfolio map
 
-- **Website:** static HTML/CSS/JavaScript with bilingual content and self-hosted fonts.
+- **Website:** static HTML/CSS/JavaScript with bilingual content, self-hosted fonts, and an interactive Experience section. The public CV format is the website; a downloadable PDF is outside the current scope.
 - **QA Lab:** Playwright + TypeScript checks for this portfolio, with real GitHub Actions reports and screenshot evidence.
-- **UI and API case study:** a clean-room project using a public practice application, with positive, negative, edge, and regression coverage.
+- **UI and API case study:** [TestYard](https://github.com/jdelarosavaldez/qa-practice-testyard), a separate public project with a locally runnable MIT-licensed practice app, Playwright + TypeScript UI/API checks, Docker Compose, GitHub Actions, and a sanitized results feed consumed by the portfolio.
 - **Python and Pytest:** a separately runnable API or integration-testing project.
 - **Docker and CI:** reproducible local dependencies and quality gates.
 - **Advanced work:** distributed-system reliability scenarios and LLM evaluation/adversarial tests, added only when each has a clear, executable scope.
@@ -90,8 +90,7 @@ The GitHub Pages workflow and setup details are in [docs/deployment.md](docs/dep
 
 - The Claude Reviewer GitHub App is installed only on this repository. The [review workflow](.github/workflows/claude-review.yml) reviews diffs from public, same-repository PRs and posts an App-authored comment when its Actions credentials are configured; see [Claude Reviewer setup](docs/claude-reviewer-setup.md).
 - The site remains a static page; Astro and the earlier starter proposal are paused.
-- CV delivery format, public contact details, and custom domain are not included or configured.
-- The initial practice target and starter-template license still need validation before implementation.
+- A downloadable CV PDF, public contact details, and a custom domain are outside the current scope.
 
 ## Project documents
 
