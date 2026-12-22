@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#102b32" />
     <meta name="description" content="Joan De la Rosa — Senior Software QA Engineer, SDET, test automation, and AI integration for QA." data-en="Joan De la Rosa — Senior Software QA Engineer, SDET, test automation, and AI integration for QA." data-es="Joan De la Rosa — Senior Software QA Engineer, SDET, automatización de pruebas e integración de IA para QA." />
     <title>Joan De la Rosa — Senior Software QA Engineer | SDET</title>
-    <link rel="stylesheet" href="./styles.css?v=qa-lab-design-20261130b" />
-    <script src="./script.js?v=qa-lab-design-20261130b" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=artillery-load-chart-20261222" />
+    <script src="./script.js?v=artillery-load-chart-20261222" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
@@ -234,9 +234,9 @@
 
       <section class="project-pipeline" id="projects" aria-labelledby="projects-title">
         <div class="pipeline-intro">
-          <h2 id="projects-title" data-en="On the build list" data-es="En desarrollo">On the build list</h2>
-          <p data-en="Follow the work as each project takes shape." data-es="Sigue el avance a medida que cada proyecto toma forma.">
-            Follow the work as each project takes shape.
+          <h2 id="projects-title" data-en="Projects" data-es="Proyectos">Projects</h2>
+          <p data-en="Completed work and the next projects in progress." data-es="Proyectos completados y próximos proyectos en desarrollo.">
+            Completed work and the next projects in progress.
           </p>
         </div>
         <div class="pipeline-list">
@@ -250,7 +250,7 @@
                 Playwright and TypeScript checks cover bilingual content, flow interactions, accessibility, and responsive layouts.
               </p>
             </div>
-            <span class="project-status is-active" data-en="In progress" data-es="En progreso">In progress</span>
+            <span class="project-status" data-en="Complete" data-es="Completado">Complete</span>
             <div class="pipeline-links">
               <a href="https://github.com/jdelarosavaldez/joan-qa-engineering-portfolio/blob/main/docs/test-plan.md" target="_blank" rel="noreferrer"
                  data-en="Test plan" data-es="Plan de pruebas">Test plan</a>
@@ -266,7 +266,7 @@
                 A separate TestYard project runs locally in CI with Playwright + TypeScript POM checks. Gherkin documents scenarios, and the QA Lab publishes completed run status and evidence links.
               </p>
             </div>
-            <span class="project-status is-active" data-en="In progress" data-es="En progreso">In progress</span>
+            <span class="project-status" data-en="Complete" data-es="Completado">Complete</span>
             <div class="pipeline-links">
               <a href="https://github.com/jdelarosavaldez/qa-practice-testyard" target="_blank" rel="noreferrer"
                  data-en="Practice repository" data-es="Repositorio del proyecto">Practice repository</a>
@@ -274,8 +274,73 @@
                  data-en="Project brief" data-es="Resumen del proyecto">Project brief</a>
             </div>
           </article>
+          <article class="pipeline-item artillery-item" aria-labelledby="artillery-title">
+            <div class="pipeline-copy">
+              <h3 id="artillery-title" data-en="Artillery · local API load test" data-es="Artillery · carga sobre API local">Artillery · local API load test</h3>
+              <p data-en="Three short, capped profiles measure the local demo API. The bars show average HTTP requests per second; the table includes p95 and errors."
+                 data-es="Tres perfiles cortos y limitados miden la API demo local. Las barras muestran solicitudes HTTP promedio por segundo; la tabla incluye p95 y errores.">
+                Three short, capped profiles measure the local demo API. The bars show average HTTP requests per second; the table includes p95 and errors.
+              </p>
+            </div>
+            <span class="project-status is-active" data-en="In progress" data-es="En progreso">In progress</span>
+            <div class="pipeline-links">
+              <a href="https://github.com/jdelarosavaldez/joan-qa-engineering-portfolio/blob/main/docs/case-study-artillery.md" data-en="Case study" data-es="Caso de estudio">Case study</a>
+              <a href="data/artillery-load-matrix.json" data-en="Measured data" data-es="Datos medidos">Measured data</a>
+            </div>
+            <section class="artillery-results" aria-labelledby="artillery-results-title" aria-live="polite">
+              <div class="artillery-results-heading">
+                <h4 id="artillery-results-title" data-en="Latest local demo run · #7" data-es="Última ejecución de demo local · #7">Latest local demo run · #7</h4>
+                <span class="artillery-run-meta" id="artillery-run-meta">2026-12-22 · b99b3b2</span>
+              </div>
+              <p id="artillery-chart-description" class="artillery-chart-description"
+                 data-en="Average HTTP requests per second from a 10-second run. Arrival rate is VUs per second; p95 and errors are listed below."
+                 data-es="Promedio de solicitudes HTTP por segundo durante una ejecución de 10 segundos. La tasa de llegada es VUs por segundo; p95 y errores aparecen abajo.">
+                Average HTTP requests per second from a 10-second run. Arrival rate is VUs per second; p95 and errors are listed below.
+              </p>
+              <div class="artillery-chart-scroll" role="region" tabindex="0"
+                   data-en-label="Scrollable Artillery load chart" data-es-label="Gráfico desplazable de carga Artillery">
+              <svg class="artillery-chart" id="artillery-load-chart" viewBox="0 0 620 245" role="img"
+                   aria-labelledby="artillery-chart-title artillery-chart-description"
+                   data-en-label="Average HTTP requests per second by Artillery arrival profile"
+                   data-es-label="Solicitudes HTTP promedio por segundo por perfil de llegada de Artillery">
+                <title id="artillery-chart-title" data-en="Average request rate by load profile" data-es="Tasa promedio de solicitudes por perfil de carga">Average request rate by load profile</title>
+                <g class="artillery-chart-axis" id="artillery-chart-axis" aria-hidden="true"></g>
+                <g id="artillery-chart-bars" aria-hidden="true"></g>
+                <g id="artillery-chart-labels" aria-hidden="true"></g>
+              </svg>
+              </div>
+              <div class="artillery-table-scroll" tabindex="0" role="region"
+                   data-en-label="Scrollable Artillery results table" data-es-label="Tabla desplazable de resultados de Artillery">
+                <table class="artillery-metrics-table">
+                  <caption data-en="Artillery local load profile results" data-es="Resultados de perfiles de carga local de Artillery">Artillery local load profile results</caption>
+                  <thead><tr>
+                    <th scope="col" data-en="Profile" data-es="Perfil">Profile</th>
+                    <th scope="col" data-en="New VUs/s" data-es="VUs nuevos/s">New VUs/s</th>
+                    <th scope="col" data-en="VU cap" data-es="Límite VUs">VU cap</th>
+                    <th scope="col" data-en="Avg. req/s" data-es="Solic./s prom.">Avg. req/s</th>
+                    <th scope="col" data-en="p95 (ms)" data-es="p95 (ms)">p95 (ms)</th>
+                    <th scope="col" data-en="Failed VUs" data-es="VUs fallidos">Failed VUs</th>
+                  </tr></thead>
+                  <tbody id="artillery-metrics-body"></tbody>
+                </table>
+              </div>
+              <p class="artillery-data-empty" id="artillery-data-empty" hidden
+                 data-en="Measured load data is not available yet."
+                 data-es="Los datos medidos de carga aún no están disponibles.">Measured load data is not available yet.</p>
+              <p class="artillery-limitation" data-en="This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result."
+                 data-es="Es una demo local en un runner hospedado por GitHub; no representa capacidad ni SLO de producción.">
+                This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result.
+              </p>
+            </section>
+          </article>
           <article class="pipeline-item">
-            <h3 data-en="Python and Pytest API suite" data-es="Suite de API con Python y Pytest">Python and Pytest API suite</h3>
+            <div class="pipeline-copy">
+              <h3 data-en="Python and Pytest API suite" data-es="Suite de API con Python y Pytest">Python and Pytest API suite</h3>
+              <p data-en="A small FastAPI demo and Pytest suite will cover API responses, rules, invalid input, and boundaries."
+                 data-es="Una demo pequeña en FastAPI y una suite Pytest cubrirán respuestas, reglas, entradas inválidas y límites de la API.">
+                A small FastAPI demo and Pytest suite will cover API responses, rules, invalid input, and boundaries.
+              </p>
+            </div>
             <span class="project-status" data-en="Planned" data-es="Planificado">Planned</span>
             <div class="pipeline-links">
               <a href="https://github.com/jdelarosavaldez/joan-qa-engineering-portfolio/blob/main/ROADMAP.md#milestone-4--python-and-pytest-api-testing" target="_blank" rel="noreferrer"

@@ -43,19 +43,22 @@ npm run qa:report
 
 GitHub Actions runs type checks and browser tests for pull requests to `main` and pushes to `main`. Each run uploads the HTML report, screenshots, and failure artifacts for 14 days. See [Portfolio quality workflow](https://github.com/jdelarosavaldez/joan-qa-engineering-portfolio/actions/workflows/portfolio-quality.yml) for the latest real result; no sample CI status is displayed as live data.
 
-## QA Lab and project pipeline
+## QA Lab and projects
 
 The homepage includes a bilingual QA Lab with the latest real Playwright run, pass/fail/skip/flaky counts, a recent-run outcome chart, and links to the test plan and CI source files. The result feed is generated during the GitHub Pages deployment from the completed Actions run; it exposes only an allowlisted summary, short commit, and public run links. The site shows Pending when no completed result is published. Workflow history is fetched during deployment and packaged as a static feed, so visitors' browsers do not call the GitHub API. Starting a run opens GitHub Actions and requires an authenticated account with repository write access; credentials are never placed in browser code.
 
 The TestYard practice repository is separate from the portfolio. Its completed `develop` runs and latest allowlisted test summary are read during Pages deployment and published as a static status, count, case-output, and history feed; an hourly refresh keeps the dashboard current without visitor-side GitHub API calls. The feed includes only case IDs, titles, outcomes, durations, counts, short commit, and public run links. Open the linked Actions run to inspect its HTML/JUnit report and evidence. The live dashboard can lag a TestYard run by up to about one hour.
 
-The homepage links to the active QA Lab files, the TestYard repository, and the Python/Pytest project roadmap.
+The Artillery project uses a separate local demo API. The homepage includes a comparison chart from three capped CI profiles, with p95 latency, average request rate, completed responses, and failed virtual users in the published data. See the [Artillery case study](docs/case-study-artillery.md) for the workload, evidence, and limitations.
+
+The homepage links to the QA Lab evidence, TestYard, the Artillery load comparison, and the planned Python/Pytest project roadmap.
 
 ## Portfolio map
 
 - **Website:** static HTML/CSS/JavaScript with bilingual content, self-hosted fonts, and an interactive Experience section. The public CV format is the website; a downloadable PDF is outside the current scope.
 - **QA Lab:** Playwright + TypeScript checks for this portfolio, with real GitHub Actions reports and screenshot evidence.
 - **UI and API case study:** [TestYard](https://github.com/jdelarosavaldez/qa-practice-testyard), a separate public project with a locally runnable MIT-licensed practice app, Playwright + TypeScript UI/API checks, Docker Compose, GitHub Actions, and a sanitized results feed consumed by the portfolio.
+- **Load testing:** Artillery runs three capped profiles against its loopback-only demo API and publishes measured results in the project chart.
 - **Python and Pytest:** a separately runnable API or integration-testing project.
 - **Docker and CI:** reproducible local dependencies and quality gates.
 - **Advanced work:** distributed-system reliability scenarios and LLM evaluation/adversarial tests, added only when each has a clear, executable scope.

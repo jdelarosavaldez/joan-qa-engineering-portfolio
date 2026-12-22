@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
 const repository = process.env.GITHUB_REPOSITORY;
 const token = process.env.GITHUB_TOKEN;
@@ -162,4 +162,5 @@ const portfolioHistory = currentEvent ? withCurrent : previousFeed?.history || w
 const output = { schemaVersion: 3, latestRun, history: portfolioHistory, testyard };
 
 await mkdir("dist/data", { recursive: true });
+await copyFile("data/artillery-load-matrix.json", "dist/data/artillery-load-matrix.json");
 await writeFile("dist/data/qa-lab-results.json", JSON.stringify(output, null, 2) + "\n", "utf8");

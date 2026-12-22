@@ -368,6 +368,35 @@ h1 span:last-child { white-space: nowrap; }
 @keyframes qa-details-open { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes qa-case-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 .qa-empty { color: var(--bone); font-family: "Literata", Georgia, serif; font-size: .95rem; line-height: 1.5; }
+
+.artillery-item { grid-template-columns: minmax(14rem, 1.15fr) auto minmax(0, 1fr); }
+.artillery-results {
+  grid-column: 1 / -1; min-width: 0; margin-top: .5rem; padding: 1.1rem;
+  border: 1px solid rgb(247 243 232 / 34%); border-radius: 10px; background: var(--lab-surface);
+}
+.artillery-results-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.artillery-results-heading h4 { margin: 0; font-size: 1rem; }
+.artillery-run-meta { color: var(--muted-bone); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.artillery-chart-description, .artillery-limitation, .artillery-data-empty {
+  margin: .5rem 0; color: var(--muted-bone); font-size: .84rem; line-height: 1.5;
+}
+.artillery-chart-scroll { max-width: 100%; overflow-x: auto; margin: .75rem 0; }
+.artillery-chart { display: block; width: 100%; min-width: 520px; height: auto; }
+.artillery-chart[hidden] { display: none; }
+.artillery-chart:focus-visible, .artillery-table-scroll:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.artillery-chart-axis line { stroke: rgb(247 243 232 / 25%); stroke-width: 1; }
+.artillery-chart-axis text, .artillery-chart-labels text {
+  fill: var(--bone); font: 14px "Bricolage Grotesque", sans-serif;
+}
+.artillery-chart-bar { fill: var(--orange); }
+.artillery-chart-value { font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+.artillery-table-scroll { max-width: 100%; overflow-x: auto; }
+.artillery-metrics-table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.artillery-metrics-table caption { padding: .4rem 0; color: var(--bone); font-weight: 700; text-align: left; }
+.artillery-metrics-table th, .artillery-metrics-table td { padding: .55rem .45rem; border-bottom: 1px solid rgb(247 243 232 / 18%); text-align: left; }
+.artillery-metrics-table th { color: var(--muted-bone); font-weight: 600; }
+.artillery-limitation { margin-top: .75rem; }
+
 .pipeline-intro { margin-bottom: 1.25rem; }
 .pipeline-list { min-width: 0; max-width: 74rem; }
 .pipeline-item {
