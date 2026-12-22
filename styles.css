@@ -382,6 +382,7 @@ h1 span:last-child { white-space: nowrap; }
 }
 .artillery-chart-scroll { max-width: 100%; overflow-x: auto; margin: .75rem 0; }
 .artillery-chart { display: block; width: 100%; min-width: 520px; height: auto; }
+.artillery-chart[hidden] { display: none; }
 .artillery-chart:focus-visible, .artillery-table-scroll:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .artillery-chart-axis line { stroke: rgb(247 243 232 / 25%); stroke-width: 1; }
 .artillery-chart-axis text, .artillery-chart-labels text {
