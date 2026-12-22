@@ -60,9 +60,9 @@ This portfolio grows through independently runnable milestones. A project moves 
 
 ## Milestone 6 — Performance and reliability
 
-- [ ] Modernize `artillery-base` as a private source for a clean, reusable template.
-- [ ] Use a local mock/demo service by default and require explicit target configuration.
-- [ ] Document workload model, thresholds, safe limits, and report interpretation.
+- [x] Modernize `artillery-base` as a local-first reusable template with pinned Artillery and Node versions.
+- [x] Use a loopback-only local demo service by default; keep external targets out of the template.
+- [x] Document three capped load profiles, the p95 threshold, safe limits, measured results, and report interpretation.
 - [ ] Add distributed-system scenarios for retries, timeouts, idempotency, and partial failure.
 
 ## Milestone 7 — LLM quality evaluation
