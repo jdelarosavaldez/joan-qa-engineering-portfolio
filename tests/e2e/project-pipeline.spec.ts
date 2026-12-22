@@ -23,7 +23,9 @@ test("[PF-ART-002] should localize Artillery chart and project statuses @regress
   await expect(page.getByRole("heading", { name: "Proyectos", level: 2 })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Artillery · carga sobre API local", level: 3 })).toBeVisible();
   await expect(page.locator("#artillery-load-chart")).toHaveAttribute("aria-label", "Solicitudes HTTP promedio por segundo por perfil de carga");
-  await expect(page.locator("#artillery-metrics-body")).toContainText(["Baja", "Media", "Alta"]);
+  await expect(page.locator("#artillery-metrics-body tr").nth(0)).toContainText("Baja");
+  await expect(page.locator("#artillery-metrics-body tr").nth(1)).toContainText("Media");
+  await expect(page.locator("#artillery-metrics-body tr").nth(2)).toContainText("Alta");
   await expect(page.locator("#projects .project-status")).toHaveText(["Completado", "Completado", "En progreso", "Planificado"]);
   await expect(page.getByRole("columnheader", { name: "VUs nuevos/s" })).toBeVisible();
 });
