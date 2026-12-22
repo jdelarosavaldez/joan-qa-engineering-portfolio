@@ -24,9 +24,10 @@ jobs:
           persist-credentials: false
       - name: Package public website files
         run: |
-          mkdir -p dist/assets/fonts
+          mkdir -p dist/assets/fonts dist/data
           cp index.html styles.css script.js dist/
           cp assets/fonts/* dist/assets/fonts/
+          cp data/artillery-load-matrix.json dist/data/
           touch dist/.nojekyll
       - name: Validate Pages artifact
         uses: actions/upload-pages-artifact@v4
