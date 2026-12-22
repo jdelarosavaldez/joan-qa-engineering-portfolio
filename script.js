@@ -642,6 +642,8 @@ const artilleryChartLabels = document.querySelector("#artillery-chart-labels");
 const artilleryMetricsBody = document.querySelector("#artillery-metrics-body");
 const artilleryRunMeta = document.querySelector("#artillery-run-meta");
 const artilleryDataEmpty = document.querySelector("#artillery-data-empty");
+const artilleryRunOutputDetails = document.querySelector("#artillery-run-output-details");
+const artilleryConsoleOutput = document.querySelector("#artillery-console-output");
 
 function validArtilleryProfile(profile) {
   return profile && typeof profile === "object" &&
@@ -668,6 +670,8 @@ function renderArtilleryMatrix(payload, language) {
   artilleryMetricsBody.replaceChildren();
   if (!profiles) {
     artilleryChart.hidden = true;
+    if (artilleryRunOutputDetails) artilleryRunOutputDetails.hidden = true;
+    if (artilleryConsoleOutput) artilleryConsoleOutput.textContent = "";
     if (artilleryDataEmpty) {
       artilleryDataEmpty.hidden = false;
       artilleryDataEmpty.textContent = language === "es"
@@ -678,10 +682,25 @@ function renderArtilleryMatrix(payload, language) {
   }
 
   if (artilleryDataEmpty) artilleryDataEmpty.hidden = true;
+  if (artilleryRunOutputDetails) artilleryRunOutputDetails.hidden = false;
   const date = formatQaDate(payload.completedAt, language);
   const runLabel = Number.isInteger(payload.runNumber) && payload.runNumber > 0 ? "CI #" + payload.runNumber : null;
   const commit = typeof payload.commit === "string" && /^[a-f0-9]{7}$/.test(payload.commit) ? payload.commit : null;
   artilleryRunMeta.textContent = [runLabel, date, commit].filter(Boolean).join(" · ");
+  if (artilleryConsoleOutput) {
+    const output = [
+      `run: ${runLabel || "Artillery load matrix"}${date ? ` · ${date}` : ""}${commit ? ` · ${commit}` : ""}`,
+      `target: ${typeof payload.target === "string" ? payload.target : "local demo API"}`,
+      `duration per profile: ${Number.isFinite(payload.durationSeconds) ? payload.durationSeconds : "—"}s`,
+    ];
+    profiles.forEach((profile) => {
+      output.push("");
+      output.push(`[${profile.id}] arrival_rate=${profile.arrivalRatePerSecond} VU/s max_vusers=${profile.maxVusers}`);
+      output.push(`http.responses=${profile.requestsCompleted} http.codes.2xx=${profile.successfulResponses}`);
+      output.push(`http.request_rate.avg=${profile.requestsPerSecond}/sec http.response_time.p95=${profile.responseP95Ms}ms vusers.failed=${profile.failedVusers}`);
+    });
+    artilleryConsoleOutput.textContent = output.join("\n");
+  }
 
   const ns = "http://www.w3.org/2000/svg";
   const plotStart = 165;
