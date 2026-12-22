@@ -31,12 +31,17 @@ test("[PF-ART-002] should localize Artillery chart and project statuses @regress
 });
 
 test("[PF-ART-003] should handle unavailable Artillery data without rendering invalid results @regression", async ({ portfolio, page }) => {
-  await page.route("**/data/artillery-load-matrix.json", (route) => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({ schemaVersion: 1, profiles: [{ id: "unexpected", requestsPerSecond: "<svg>" }] }),
-  }));
+  let dataRequestIntercepted = false;
+  await page.route(/artillery-load-matrix\\.json$/, async (route) => {
+    dataRequestIntercepted = true;
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ schemaVersion: 1, profiles: [{ id: "unexpected", requestsPerSecond: "<svg>" }] }),
+    });
+  });
   await portfolio.open();
+  expect(dataRequestIntercepted).toBe(true);
   await expect(page.locator("#artillery-data-empty")).toBeVisible();
   await expect(page.locator("#artillery-load-chart")).toBeHidden();
   await expect(page.locator("#artillery-metrics-body tr")).toHaveCount(0);
