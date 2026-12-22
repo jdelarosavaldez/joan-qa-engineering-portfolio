@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#102b32" />
     <meta name="description" content="Joan De la Rosa — Senior Software QA Engineer, SDET, test automation, and AI integration for QA." data-en="Joan De la Rosa — Senior Software QA Engineer, SDET, test automation, and AI integration for QA." data-es="Joan De la Rosa — Senior Software QA Engineer, SDET, automatización de pruebas e integración de IA para QA." />
     <title>Joan De la Rosa — Senior Software QA Engineer | SDET</title>
-    <link rel="stylesheet" href="./styles.css?v=artillery-load-chart-20261222" />
-    <script src="./script.js?v=artillery-load-chart-20261222" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=artillery-panel-details-20261222" />
+    <script src="./script.js?v=artillery-panel-details-20261222" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-es="Ir al contenido">Skip to content</a>
@@ -230,9 +230,9 @@
             <p id="testyard-history-empty" data-en="No completed runs are available yet." data-es="Aún no hay ejecuciones completadas.">No completed runs are available yet.</p>
           </details>
         </article>
-        <section class="artillery-results" aria-labelledby="artillery-results-title" aria-live="polite">
+        <section class="artillery-results" aria-labelledby="artillery-results-title">
           <div class="artillery-results-heading">
-            <h3 id="artillery-results-title" data-en="Artillery · latest load run #7" data-es="Artillery · última prueba de carga #7">Latest local demo run · #7</h3>
+            <h3 id="artillery-results-title" data-en="Artillery · latest load run #7" data-es="Artillery · última prueba de carga #7">Artillery · latest load run #7</h3>
             <span class="artillery-run-meta" id="artillery-run-meta">2026-12-22 · b99b3b2</span>
           </div>
           <p id="artillery-chart-description" class="artillery-chart-description"
@@ -242,38 +242,46 @@
           </p>
           <div class="artillery-chart-scroll" role="region" tabindex="0"
                data-en-label="Scrollable Artillery load chart" data-es-label="Gráfico desplazable de carga Artillery">
-          <svg class="artillery-chart" id="artillery-load-chart" viewBox="0 0 620 245" role="img"
-               aria-labelledby="artillery-chart-title artillery-chart-description"
-               data-en-label="Average HTTP requests per second by Artillery arrival profile"
-               data-es-label="Solicitudes HTTP promedio por segundo por perfil de llegada de Artillery">
-            <title id="artillery-chart-title" data-en="Average request rate by load profile" data-es="Tasa promedio de solicitudes por perfil de carga">Average request rate by load profile</title>
-            <g class="artillery-chart-axis" id="artillery-chart-axis" aria-hidden="true"></g>
-            <g id="artillery-chart-bars" aria-hidden="true"></g>
-            <g id="artillery-chart-labels" aria-hidden="true"></g>
-          </svg>
-          </div>
-          <div class="artillery-table-scroll" tabindex="0" role="region"
-               data-en-label="Scrollable Artillery results table" data-es-label="Tabla desplazable de resultados de Artillery">
-            <table class="artillery-metrics-table">
-              <caption data-en="Artillery local load profile results" data-es="Resultados de perfiles de carga local de Artillery">Artillery local load profile results</caption>
-              <thead><tr>
-                <th scope="col" data-en="Profile" data-es="Perfil">Profile</th>
-                <th scope="col" data-en="New VUs/s" data-es="VUs nuevos/s">New VUs/s</th>
-                <th scope="col" data-en="VU cap" data-es="Límite VUs">VU cap</th>
-                <th scope="col" data-en="Avg. req/s" data-es="Solic./s prom.">Avg. req/s</th>
-                <th scope="col" data-en="p95 (ms)" data-es="p95 (ms)">p95 (ms)</th>
-                <th scope="col" data-en="Failed VUs" data-es="VUs fallidos">Failed VUs</th>
-              </tr></thead>
-              <tbody id="artillery-metrics-body"></tbody>
-            </table>
+            <svg class="artillery-chart" id="artillery-load-chart" viewBox="0 0 620 245" role="img"
+                 aria-labelledby="artillery-chart-title artillery-chart-description"
+                 data-en-label="Average HTTP requests per second by Artillery arrival profile"
+                 data-es-label="Solicitudes HTTP promedio por segundo por perfil de llegada de Artillery">
+              <title id="artillery-chart-title" data-en="Average request rate by load profile" data-es="Tasa promedio de solicitudes por perfil de carga">Average request rate by load profile</title>
+              <g class="artillery-chart-axis" id="artillery-chart-axis" aria-hidden="true"></g>
+              <g id="artillery-chart-bars" aria-hidden="true"></g>
+              <g id="artillery-chart-labels" aria-hidden="true"></g>
+            </svg>
           </div>
           <p class="artillery-data-empty" id="artillery-data-empty" hidden
              data-en="Measured load data is not available yet."
              data-es="Los datos medidos de carga aún no están disponibles.">Measured load data is not available yet.</p>
-          <p class="artillery-limitation" data-en="This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result."
-             data-es="Es una demo local en un runner hospedado por GitHub; no representa capacidad ni SLO de producción.">
-            This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result.
-          </p>
+          <details class="artillery-metric-details qa-run-details" id="artillery-metric-details">
+            <summary class="qa-run-summary" aria-controls="artillery-metric-details-content" aria-labelledby="artillery-metric-details-label">
+              <span class="qa-run-disclosure-label" id="artillery-metric-details-label" data-en="Show measured profile details" data-es="Ver detalles medidos por perfil">Show measured profile details</span>
+              <span class="qa-run-disclosure-indicator" aria-hidden="true"></span>
+            </summary>
+            <div class="qa-run-details-body" id="artillery-metric-details-content">
+              <div class="artillery-table-scroll" tabindex="0" role="region"
+                   data-en-label="Scrollable Artillery results table" data-es-label="Tabla desplazable de resultados de Artillery">
+                <table class="artillery-metrics-table">
+                  <caption data-en="Artillery local load profile results" data-es="Resultados de perfiles de carga local de Artillery">Artillery local load profile results</caption>
+                  <thead><tr>
+                    <th scope="col" data-en="Profile" data-es="Perfil">Profile</th>
+                    <th scope="col" data-en="New VUs/s" data-es="VUs nuevos/s">New VUs/s</th>
+                    <th scope="col" data-en="VU cap" data-es="Límite VUs">VU cap</th>
+                    <th scope="col" data-en="Avg. req/s" data-es="Solic./s prom.">Avg. req/s</th>
+                    <th scope="col" data-en="p95 (ms)" data-es="p95 (ms)">p95 (ms)</th>
+                    <th scope="col" data-en="Failed VUs" data-es="VUs fallidos">Failed VUs</th>
+                  </tr></thead>
+                  <tbody id="artillery-metrics-body"></tbody>
+                </table>
+              </div>
+              <p class="artillery-limitation" data-en="This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result."
+                 data-es="Es una demo local en un runner hospedado por GitHub; no representa capacidad ni SLO de producción.">
+                This is a local demo on a GitHub-hosted runner. It is not a production capacity or SLO result.
+              </p>
+            </div>
+          </details>
         </section>
       </section>
 
