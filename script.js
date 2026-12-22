@@ -2,6 +2,8 @@ const languageButtons = [...document.querySelectorAll("[data-language-choice]")]
 const translatableElements = document.querySelectorAll("[data-en][data-es]");
 const pageTitle = "Joan De la Rosa — Senior Software QA Engineer | SDET";
 let qaLabReady = false;
+let artilleryData = null;
+let artilleryDataReady = false;
 const welcomeBanner = document.querySelector("#welcome-banner");
 const welcomeMessage = document.querySelector("#welcome-message");
 const welcomeSlot = document.querySelector(".welcome-slot");
@@ -31,6 +33,7 @@ function setLanguage(language) {
   if (!welcomeBanner.hidden) welcomeMessage.textContent = welcomeCopy[language];
   document.title = pageTitle;
   if (qaLabReady) renderQaLab(qaLabData);
+  if (artilleryDataReady) renderArtilleryMatrix(artilleryData, language);
 }
 
 languageButtons.forEach((button) => {
@@ -631,6 +634,137 @@ function renderQaHistory(history, language) {
   qaEmpty.hidden = true;
 }
 
+
+const artilleryChart = document.querySelector("#artillery-load-chart");
+const artilleryChartAxis = document.querySelector("#artillery-chart-axis");
+const artilleryChartBars = document.querySelector("#artillery-chart-bars");
+const artilleryChartLabels = document.querySelector("#artillery-chart-labels");
+const artilleryMetricsBody = document.querySelector("#artillery-metrics-body");
+const artilleryRunMeta = document.querySelector("#artillery-run-meta");
+const artilleryDataEmpty = document.querySelector("#artillery-data-empty");
+
+function validArtilleryProfile(profile) {
+  return profile && typeof profile === "object" &&
+    typeof profile.id === "string" &&
+    Number.isFinite(profile.arrivalRatePerSecond) && profile.arrivalRatePerSecond > 0 &&
+    Number.isInteger(profile.maxVusers) && profile.maxVusers > 0 &&
+    Number.isFinite(profile.requestsPerSecond) && profile.requestsPerSecond >= 0 &&
+    Number.isInteger(profile.requestsCompleted) && profile.requestsCompleted >= 0 &&
+    Number.isInteger(profile.successfulResponses) && profile.successfulResponses >= 0 &&
+    Number.isFinite(profile.responseP95Ms) && profile.responseP95Ms >= 0 &&
+    Number.isInteger(profile.failedVusers) && profile.failedVusers >= 0;
+}
+
+function renderArtilleryMatrix(payload, language) {
+  if (!artilleryChart || !artilleryChartAxis || !artilleryChartBars || !artilleryChartLabels || !artilleryMetricsBody) return;
+  const profiles = payload?.schemaVersion === 1 && Array.isArray(payload.profiles) &&
+    payload.profiles.length === 3 && payload.profiles.every(validArtilleryProfile)
+    ? payload.profiles
+    : null;
+
+  artilleryChartAxis.replaceChildren();
+  artilleryChartBars.replaceChildren();
+  artilleryChartLabels.replaceChildren();
+  artilleryMetricsBody.replaceChildren();
+  if (!profiles) {
+    artilleryChart.hidden = true;
+    if (artilleryDataEmpty) {
+      artilleryDataEmpty.hidden = false;
+      artilleryDataEmpty.textContent = language === "es"
+        ? "La comparación de carga no está disponible por ahora."
+        : "The load comparison is unavailable right now.";
+    }
+    return;
+  }
+
+  if (artilleryDataEmpty) artilleryDataEmpty.hidden = true;
+  const date = formatQaDate(payload.completedAt, language);
+  const runLabel = Number.isInteger(payload.runNumber) && payload.runNumber > 0 ? "CI #" + payload.runNumber : null;
+  const commit = typeof payload.commit === "string" && /^[a-f0-9]{7}$/.test(payload.commit) ? payload.commit : null;
+  artilleryRunMeta.textContent = [runLabel, date, commit].filter(Boolean).join(" · ");
+
+  const ns = "http://www.w3.org/2000/svg";
+  const plotStart = 165;
+  const plotWidth = 330;
+  const plotBottom = 210;
+  const maxRate = Math.max(20, Math.ceil(Math.max(...profiles.map((profile) => profile.requestsPerSecond)) / 5) * 5);
+  const tickStep = maxRate / 4;
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = tick * tickStep;
+    const x = plotStart + plotWidth * tick / 4;
+    const line = document.createElementNS(ns, "line");
+    line.setAttribute("x1", String(x));
+    line.setAttribute("x2", String(x));
+    line.setAttribute("y1", "22");
+    line.setAttribute("y2", String(plotBottom));
+    artilleryChartAxis.append(line);
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("x", String(x));
+    label.setAttribute("y", "232");
+    label.setAttribute("text-anchor", "middle");
+    label.textContent = String(value);
+    artilleryChartAxis.append(label);
+  }
+
+  const profileNames = language === "es" ? ["Baja", "Media", "Alta"] : ["Low", "Medium", "Higher"];
+  profiles.forEach((profile, index) => {
+    const y = 36 + index * 58;
+    const profileLabel = document.createElementNS(ns, "text");
+    profileLabel.setAttribute("x", "0");
+    profileLabel.setAttribute("y", String(y + 19));
+    profileLabel.textContent = profileNames[index] + " · " + profile.arrivalRatePerSecond + " VU/s";
+    artilleryChartLabels.append(profileLabel);
+
+    const bar = document.createElementNS(ns, "rect");
+    bar.setAttribute("x", String(plotStart));
+    bar.setAttribute("y", String(y));
+    bar.setAttribute("width", String(Math.max(2, plotWidth * profile.requestsPerSecond / maxRate)));
+    bar.setAttribute("height", "30");
+    bar.setAttribute("rx", "4");
+    bar.setAttribute("class", "artillery-chart-bar");
+    artilleryChartBars.append(bar);
+
+    const value = document.createElementNS(ns, "text");
+    value.setAttribute("x", String(plotStart + plotWidth * profile.requestsPerSecond / maxRate + 8));
+    value.setAttribute("y", String(y + 20));
+    value.setAttribute("class", "artillery-chart-value");
+    value.textContent = String(profile.requestsPerSecond);
+    artilleryChartLabels.append(value);
+
+    const row = document.createElement("tr");
+    const values = [
+      profileNames[index],
+      String(profile.arrivalRatePerSecond),
+      String(profile.maxVusers),
+      String(profile.requestsPerSecond),
+      String(profile.responseP95Ms),
+      String(profile.failedVusers),
+    ];
+    for (const text of values) {
+      const cell = document.createElement("td");
+      cell.textContent = text;
+      row.append(cell);
+    }
+    artilleryMetricsBody.append(row);
+  });
+
+  artilleryChart.setAttribute("aria-label", language === "es"
+    ? "Solicitudes HTTP promedio por segundo por perfil de carga"
+    : "Average HTTP requests per second by load profile");
+  artilleryChart.hidden = false;
+}
+
+async function loadArtilleryMatrix() {
+  try {
+    const response = await fetch("./data/artillery-load-matrix.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("No published Artillery load results.");
+    artilleryData = await response.json();
+  } catch {
+    artilleryData = null;
+  }
+  renderArtilleryMatrix(artilleryData, currentQaLanguage());
+}
+
 async function loadQaLab() {
   try {
     const response = await fetch("./data/qa-lab-results.json", { cache: "no-store" });
@@ -659,3 +793,5 @@ async function loadQaLab() {
 
 qaLabReady = true;
 loadQaLab();
+artilleryDataReady = true;
+loadArtilleryMatrix();
