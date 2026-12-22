@@ -297,6 +297,8 @@
                  data-es="Promedio de solicitudes HTTP por segundo durante una ejecución de 10 segundos. La tasa de llegada es VUs por segundo; p95 y errores aparecen abajo.">
                 Average HTTP requests per second from a 10-second run. Arrival rate is VUs per second; p95 and errors are listed below.
               </p>
+              <div class="artillery-chart-scroll" role="region" tabindex="0"
+                   data-en-label="Scrollable Artillery load chart" data-es-label="Gráfico desplazable de carga Artillery">
               <svg class="artillery-chart" id="artillery-load-chart" viewBox="0 0 620 245" role="img"
                    aria-labelledby="artillery-chart-title artillery-chart-description"
                    data-en-label="Average HTTP requests per second by Artillery arrival profile"
@@ -306,7 +308,9 @@
                 <g id="artillery-chart-bars" aria-hidden="true"></g>
                 <g id="artillery-chart-labels" aria-hidden="true"></g>
               </svg>
-              <div class="artillery-table-scroll">
+              </div>
+              <div class="artillery-table-scroll" tabindex="0" role="region"
+                   data-en-label="Scrollable Artillery results table" data-es-label="Tabla desplazable de resultados de Artillery">
                 <table class="artillery-metrics-table">
                   <caption data-en="Artillery local load profile results" data-es="Resultados de perfiles de carga local de Artillery">Artillery local load profile results</caption>
                   <thead><tr>
