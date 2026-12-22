@@ -376,8 +376,10 @@ h1 span:last-child { white-space: nowrap; }
   border: 1px solid rgb(247 243 232 / 42%); border-radius: 12px; background: var(--lab-surface);
 }
 .artillery-results-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
-.artillery-results-heading h3 { margin: 0; font-size: 1rem; }
-.artillery-run-meta { color: var(--muted-bone); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.artillery-results-heading h3 { margin: 0; font-size: 1.2rem; }
+.artillery-run-meta { margin-left: auto; color: var(--muted-bone); font-size: .82rem; font-variant-numeric: tabular-nums; text-align: right; }
+.artillery-metric-details { margin-top: .75rem; border-top: 1px solid rgb(247 243 232 / 30%); }
+.artillery-metric-details .qa-run-details-body { padding-top: .75rem; border-top: 0; }
 .artillery-chart-description, .artillery-limitation, .artillery-data-empty {
   margin: .5rem 0; color: var(--muted-bone); font-size: .84rem; line-height: 1.5;
 }
@@ -386,13 +388,13 @@ h1 span:last-child { white-space: nowrap; }
 .artillery-chart[hidden] { display: none; }
 .artillery-chart:focus-visible, .artillery-table-scroll:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .artillery-chart-axis line { stroke: rgb(247 243 232 / 25%); stroke-width: 1; }
-.artillery-chart-axis text, .artillery-chart-labels text {
+.artillery-chart-axis text, #artillery-chart-labels text {
   fill: var(--bone); font: 14px "Bricolage Grotesque", sans-serif;
 }
 .artillery-chart-bar { fill: var(--orange); }
-.artillery-chart-value { font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+.artillery-chart-value { fill: var(--bone); font-weight: 700 !important; font-variant-numeric: tabular-nums; }
 .artillery-table-scroll { max-width: 100%; overflow-x: auto; }
-.artillery-metrics-table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.artillery-metrics-table { width: 100%; min-width: 590px; border-collapse: collapse; color: var(--bone); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .artillery-metrics-table caption { padding: .4rem 0; color: var(--bone); font-weight: 700; text-align: left; }
 .artillery-metrics-table th, .artillery-metrics-table td { padding: .55rem .45rem; border-bottom: 1px solid rgb(247 243 232 / 18%); text-align: left; }
 .artillery-metrics-table th { color: var(--muted-bone); font-weight: 600; }
