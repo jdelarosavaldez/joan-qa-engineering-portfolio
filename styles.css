@@ -385,13 +385,13 @@ h1 span:last-child { white-space: nowrap; }
 .artillery-chart[hidden] { display: none; }
 .artillery-chart:focus-visible, .artillery-table-scroll:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .artillery-chart-axis line { stroke: rgb(247 243 232 / 25%); stroke-width: 1; }
-.artillery-chart-axis text, .artillery-chart-labels text {
+.artillery-chart-axis text, #artillery-chart-labels text {
   fill: var(--bone); font: 14px "Bricolage Grotesque", sans-serif;
 }
 .artillery-chart-bar { fill: var(--orange); }
-.artillery-chart-value { font-weight: 700 !important; font-variant-numeric: tabular-nums; }
+.artillery-chart-value { fill: var(--bone); font-weight: 700 !important; font-variant-numeric: tabular-nums; }
 .artillery-table-scroll { max-width: 100%; overflow-x: auto; }
-.artillery-metrics-table { width: 100%; min-width: 590px; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.artillery-metrics-table { width: 100%; min-width: 590px; border-collapse: collapse; color: var(--bone); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .artillery-metrics-table caption { padding: .4rem 0; color: var(--bone); font-weight: 700; text-align: left; }
 .artillery-metrics-table th, .artillery-metrics-table td { padding: .55rem .45rem; border-bottom: 1px solid rgb(247 243 232 / 18%); text-align: left; }
 .artillery-metrics-table th { color: var(--muted-bone); font-weight: 600; }
