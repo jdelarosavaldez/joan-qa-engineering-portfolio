@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runNumber": 7,
+  "completedAt": "2026-12-22T15:03:54Z",
+  "commit": "b99b3b2",
+  "target": "Local demo API on 127.0.0.1:3000",
+  "durationSeconds": 10,
+  "profiles": [
+    {
+      "id": "low",
+      "label": "Low",
+      "arrivalRatePerSecond": 1,
+      "maxVusers": 5,
+      "requestsPerSecond": 2,
+      "requestsCompleted": 20,
+      "successfulResponses": 20,
+      "responseP95Ms": 4,
+      "failedVusers": 0
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "arrivalRatePerSecond": 5,
+      "maxVusers": 20,
+      "requestsPerSecond": 10,
+      "requestsCompleted": 100,
+      "successfulResponses": 100,
+      "responseP95Ms": 1,
+      "failedVusers": 0
+    },
+    {
+      "id": "high",
+      "label": "Higher",
+      "arrivalRatePerSecond": 10,
+      "maxVusers": 40,
+      "requestsPerSecond": 20,
+      "requestsCompleted": 200,
+      "successfulResponses": 200,
+      "responseP95Ms": 1,
+      "failedVusers": 0
+    }
+  ]
+}
