@@ -51,7 +51,7 @@ The TestYard practice repository is separate from the portfolio. Its completed `
 
 The Artillery project uses a separate local demo API. The homepage includes a comparison chart from three capped CI profiles, with p95 latency, average request rate, completed responses, and failed virtual users in the published data. See the [Artillery case study](docs/case-study-artillery.md) for the workload, evidence, and limitations.
 
-The homepage links to the QA Lab evidence, TestYard, the Artillery load comparison, and the planned Python/Pytest project roadmap.
+The independent [Python/Pytest API project](https://github.com/jdelarosavaldez/qa-api-pytest) exercises a real local FastAPI/SQLite service with resource clients, executable Gherkin, and parametrized Pytest. QA Lab shows a dated, verified snapshot of the main-branch run (60 passed, 16.34 s), with links to the original Actions run and current workflow. It is not a live feed. See the [Pytest case study](docs/case-study-pytest.md).
 
 ## Portfolio map
 
@@ -59,7 +59,7 @@ The homepage links to the QA Lab evidence, TestYard, the Artillery load comparis
 - **QA Lab:** Playwright + TypeScript checks for this portfolio, with real GitHub Actions reports and screenshot evidence.
 - **UI and API case study:** [TestYard](https://github.com/jdelarosavaldez/qa-practice-testyard), a separate public project with a locally runnable MIT-licensed practice app, Playwright + TypeScript UI/API checks, Docker Compose, GitHub Actions, and a sanitized results feed consumed by the portfolio.
 - **Load testing:** Artillery runs three capped profiles against its loopback-only demo API and publishes measured results in the project chart.
-- **Python and Pytest:** a separately runnable API or integration-testing project.
+- **Python and Pytest:** [qa-api-pytest](https://github.com/jdelarosavaldez/qa-api-pytest), an independent FastAPI/SQLite API with HTTPX, resource clients, executable BDD, isolated fixtures, 60 checks, and GitHub Actions/JUnit reporting.
 - **Docker and CI:** reproducible local dependencies and quality gates.
 - **Advanced work:** distributed-system reliability scenarios and LLM evaluation/adversarial tests, added only when each has a clear, executable scope.
 

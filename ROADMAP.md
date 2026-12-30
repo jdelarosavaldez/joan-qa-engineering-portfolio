@@ -48,9 +48,11 @@ This portfolio grows through independently runnable milestones. A project moves 
 
 ## Milestone 4 — Python and Pytest API testing
 
-- [ ] Create a distinct Python project with pinned/reproducible dependencies.
-- [ ] Validate response codes, schema/contracts, business rules, invalid input, and boundary cases.
-- [ ] Add fixtures and data isolation, plus readable reports and CI execution.
+- [x] Create a distinct [Python project](https://github.com/jdelarosavaldez/qa-api-pytest) with pinned direct dependencies.
+- [x] Validate response codes, schema/contracts, business rules, invalid input, and boundary cases.
+- [x] Add fixtures and data isolation, plus readable reports and CI execution.
+- [x] Implement API Client Pattern and executable BDD; verify 60 checks on main in [CI run #2](https://github.com/jdelarosavaldez/qa-api-pytest/actions/runs/52651894488).
+- [ ] Merge and verify the bilingual portfolio evidence on the live site.
 
 ## Milestone 5 — Docker Compose integration environment
 
