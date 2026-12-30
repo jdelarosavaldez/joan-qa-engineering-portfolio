@@ -264,12 +264,12 @@ h1 span:last-child { white-space: nowrap; }
   background: var(--lab-surface);
 }
 .testyard-feed h3 { margin: 0; font-size: 1.2rem; }
-.testyard-note { margin: .5rem 0; color: var(--bone); font-size: .9rem; line-height: 1.5; }
+.testyard-note, .pytest-note { margin: .5rem 0; color: var(--bone); font-size: .9rem; line-height: 1.5; }
 .testyard-metrics { margin-top: .75rem; }
 .testyard-metrics[hidden] { display: none; }
 .testyard-terminal { margin-top: .75rem; }
-.testyard-links { margin: .25rem 0; }
-.testyard-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--bone); font-weight: 700; text-underline-offset: .25rem; }
+.testyard-links, .pytest-links { margin: .25rem 0; }
+.testyard-links a, .pytest-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--bone); font-weight: 700; text-underline-offset: .25rem; }
 .testyard-history { margin-top: .75rem; border-top: 1px solid rgb(247 243 232 / 30%); }
 .testyard-history > summary { min-height: 44px; padding: .7rem 0; cursor: pointer; font-weight: 700; }
 .testyard-history > summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
