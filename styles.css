@@ -370,7 +370,7 @@ h1 span:last-child { white-space: nowrap; }
 .qa-empty { color: var(--bone); font-family: "Literata", Georgia, serif; font-size: .95rem; line-height: 1.5; }
 
 .artillery-item { grid-template-columns: minmax(14rem, 1.15fr) auto minmax(0, 1fr); }
-.artillery-results {
+.artillery-results, .pytest-results {
   grid-column: 2; width: min(100%, 45rem); max-width: 720px; min-width: 0; justify-self: end;
   margin-top: 0; padding: 1.25rem;
   border: 1px solid rgb(247 243 232 / 42%); border-radius: 12px; background: var(--lab-surface);
@@ -423,7 +423,7 @@ h1 span:last-child { white-space: nowrap; }
   .project-pipeline { padding: 3rem 0; }
   .qa-lab-intro { justify-self: start; max-width: none; text-align: left; }
   .testyard-feed { grid-column: 1; justify-self: stretch; width: auto; }
-  .artillery-results { grid-column: 1; justify-self: stretch; width: auto; max-width: none; }
+  .artillery-results, .pytest-results { grid-column: 1; justify-self: stretch; width: auto; max-width: none; }
   .qa-lab-intro > p { margin-left: 0; }
   .qa-lab-intro > p, .pipeline-intro > p { margin-top: 1rem; }
   .qa-metrics { gap: .6rem; }
@@ -443,3 +443,7 @@ h1 span:last-child { white-space: nowrap; }
 }
 
 
+
+.pytest-results .qa-run-header { flex-wrap: wrap; }
+.pytest-results .qa-run-summary-title { font-size: 1.2rem; }
+.pytest-run-details { margin-top: .75rem; }

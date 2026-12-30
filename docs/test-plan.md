@@ -44,6 +44,7 @@ This plan traces browser checks to the portfolio's first implementation slice: t
 | PF-MOTION-001 | P2 | Reduced-motion preference disables hero animation and smooth scrolling. | Browser supports emulated media preference. | Emulate `prefers-reduced-motion: reduce`; reopen the page. | Hero animation is disabled and scrolling is automatic. | `@regression` |
 | PF-A11Y-001 | P1 | English home page and expanded QA Lab pass automated WCAG 2.2 AA scan. | Home page loaded in English with 32 QA cases and reduced motion enabled. | Expand the QA Lab details and run axe with WCAG A/AA tags. | No axe violations are reported, including for the scrollable case list. | `@smoke` |
 | PF-A11Y-002 | P1 | Spanish home page and expanded QA Lab pass automated WCAG 2.2 AA scan. | Home page loaded with 32 QA cases and reduced motion enabled. | Select ES, expand the QA Lab details, and run axe with WCAG A/AA tags. | No axe violations are reported, including for the scrollable case list. | `@smoke` |
+| PF-PYTEST-001 | P1 | Pytest evidence is a verified, dated snapshot in both languages. | Portfolio home loaded. | Inspect heading, metrics, run link and project status in EN/ES; open and close details using Space. | Values match the verified main run; link points to the original evidence; complete status and snapshot limitation are localized. | `@regression` |
 
 ## Scope and limitations
 

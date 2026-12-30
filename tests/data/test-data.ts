@@ -20,3 +20,26 @@ export const portfolioTestData = {
 } as const;
 
 export type PortfolioLanguage = keyof typeof portfolioTestData;
+
+export const pytestEvidenceData = {
+  en: {
+    heading: "Pytest · verified API run #2",
+    status: "Passed",
+    details: "Show Pytest strategy and evidence",
+    runLink: "Verified Actions run ↗",
+    projectStatus: "Complete",
+    projectTitle: "Python and Pytest API suite",
+    snapshot: "This is a verified snapshot, not a live feed.",
+  },
+  es: {
+    heading: "Pytest · ejecución de API verificada #2",
+    status: "Aprobado",
+    details: "Ver estrategia y evidencia de Pytest",
+    runLink: "Ejecución verificada en Actions ↗",
+    projectStatus: "Completado",
+    projectTitle: "Suite de API con Python y Pytest",
+    snapshot: "Es una captura verificada, no un feed en vivo.",
+  },
+  runUrl: "https://github.com/jdelarosavaldez/qa-api-pytest/actions/runs/52651894488",
+  metrics: { passed: "60", failed: "0", errors: "0", skipped: "0", total: "60", duration: "16.34 s" },
+} as const;
